@@ -1,0 +1,8 @@
+# filnamn|startargument
+home|-startTab 0
+scenarios|-startTab 1
+scenario-vanligt|-startTab 1 -openScenario scen-inte-hort-av-sig
+scenario-allvar|-startTab 1 -openScenario scen-svartsjuk-kompisar
+translator|-startTab 2
+flags|-startTab 3
+sendcheck|-startTab 4

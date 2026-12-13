@@ -1,17 +1,443 @@
 {
   "kategorier": [
-    { "id": "tystnad", "namn": "Tystnad & svar", "ikon": "🦗" }
+    { "id": "tystnad", "namn": "Tystnad & svar", "ikon": "🦗" },
+    { "id": "signaler", "namn": "Blandade signaler", "ikon": "🚦" },
+    { "id": "initiativ", "namn": "Vem tar initiativ?", "ikon": "📅" },
+    { "id": "spoken", "namn": "Ex, spöken & comebacks", "ikon": "👻" },
+    { "id": "digitalt", "namn": "Stories & skärmar", "ikon": "📱" },
+    { "id": "allvar", "namn": "Det här är inte okej", "ikon": "🛑" }
   ],
   "scenarier": [
     {
       "id": "scen-inte-hort-av-sig",
       "kategori": "tystnad",
       "titel": "Han har inte hört av sig på 3 dagar",
-      "betyder": "Han har haft tillgång till sin telefon. Han har scrollat. Han har sett memes. Han har valt att inte skriva.",
-      "gor_sa_har": ["Lev ditt liv. Seriöst, gå ut."],
-      "gor_inte_sa_har": ["Skriva tre meddelanden i rad som eskalerar från 'hej :)' till 'okej då'."],
-      "dom": "Den som vill, hör av sig.",
+      "betyder": "Han har haft tillgång till sin telefon. Han har scrollat, han har sett memes, han har säkert beställt mat. Han har helt enkelt inte prioriterat att skriva till dig. Det säger inget om ditt värde, men en del om hans intresse.",
+      "gor_sa_har": [
+        "Lev ditt liv. Seriöst, gå ut och gör något kul.",
+        "Vill du veta var ni står? Skriv en gång, kort och utan anklagelser. Sedan är bollen hans."
+      ],
+      "gor_inte_sa_har": [
+        "Skicka tre meddelanden i rad som går från 'hej :)' via 'hallå?' till 'okej då'.",
+        "Analysera hans senaste sms med tre kompisar och en Excel-fil."
+      ],
+      "dom": "Den som vill, hör av sig. Den som inte vill har \"mycket nu\".",
       "allvar": null
+    },
+    {
+      "id": "scen-last-inget-svar",
+      "kategori": "tystnad",
+      "titel": "Han läste mitt meddelande men svarade inte",
+      "betyder": "Han har sett det. Kanske svarar han senare, och kanske tänker han att det inte behöver något svar. Ett \"läst\" utan svar är inget hemligt meddelande. Det är bara ett \"läst\".",
+      "gor_sa_har": [
+        "Lägg ifrån dig telefonen. Skärmen blir inte mer intressant av att du stirrar på den.",
+        "Ge det tid. Kommer inget svar alls har du ändå fått ett svar."
+      ],
+      "gor_inte_sa_har": [
+        "Skicka \"??\" efter elva minuter.",
+        "Kolla om han varit aktiv på andra appar sedan dess."
+      ],
+      "dom": "\"Läst 23:47\" är en tid, inte en analys. Gå och lägg dig.",
+      "allvar": null
+    },
+    {
+      "id": "scen-bara-haha",
+      "kategori": "tystnad",
+      "titel": "Han svarade bara \"haha\"",
+      "betyder": "Antingen tyckte han att det var kul men har inget mer att säga, eller så vill han avsluta konversationen artigt. Ett ensamt \"haha\" är samtalets punkt, inte dess kommatecken.",
+      "gor_sa_har": [
+        "Låt konversationen vila. Alla samtal behöver inte fortsätta.",
+        "Om han är intresserad kommer han att ställa en fråga tillbaka, någon gång."
+      ],
+      "gor_inte_sa_har": [
+        "Skicka en ny fråga direkt för att rädda samtalet ur graven.",
+        "Räkna antalet a:n i \"haha\" och dra slutsatser."
+      ],
+      "dom": "Du är inte hans underhållning. Du är en människa med ett eget liv.",
+      "allvar": null
+    },
+    {
+      "id": "scen-svarar-efter-timmar",
+      "kategori": "tystnad",
+      "titel": "Han svarar efter sex timmar med ett enda ord",
+      "betyder": "Vissa är genuint dåliga på telefonen, och det är helt okej. Men om han alltid är kortfattad och aldrig frågar något om dig är det inte en svarsstil, utan en energinivå.",
+      "gor_sa_har": [
+        "Titta på helheten. Hur är han när ni ses? Det är det som räknas.",
+        "Matcha inte hans tempo för att 'vinna'. Svara när du vill och som du vill."
+      ],
+      "gor_inte_sa_har": [
+        "Vänta exakt sex timmar och fem minuter med ditt svar, av princip.",
+        "Skriva tre stycken som svar på \"ok\"."
+      ],
+      "dom": "Du förtjänar fler än ett ord. Gärna en hel mening. Kanske två.",
+      "allvar": null
+    },
+    {
+      "id": "scen-dubbeltexta",
+      "kategori": "tystnad",
+      "titel": "Jag vill skicka ett meddelande till fast han inte svarat",
+      "betyder": "Att skicka två meddelanden i rad är inget brott. Det beror helt på vad det andra säger. \"Förresten, såg det här och tänkte på dig\" är gulligt. \"Varför ignorerar du mig\" är inte gulligt.",
+      "gor_sa_har": [
+        "Skicka det om det tillför något nytt och du är okej med att inte få svar.",
+        "Fråga dig själv: skickar jag det för att dela något, eller för att få bekräftelse?"
+      ],
+      "gor_inte_sa_har": [
+        "Skicka samma fråga igen, fast med fler frågetecken.",
+        "Skicka ett meddelande som bara är \"?\"."
+      ],
+      "dom": "Ett till är okej. Tre till är en podcast.",
+      "allvar": null
+    },
+    {
+      "id": "scen-inte-redo",
+      "kategori": "signaler",
+      "titel": "Han säger att han inte är redo för något seriöst",
+      "betyder": "Tro på honom. Det är en av få gånger någon säger exakt vad den menar. Det betyder inte \"inte än\", och det betyder inte \"tills jag lärt känna dig bättre\". Det betyder \"inte\".",
+      "gor_sa_har": [
+        "Ta det han säger på allvar och fråga dig själv vad DU vill.",
+        "Vill du ha något seriöst? Då är det helt okej att säga tack och hej."
+      ],
+      "gor_inte_sa_har": [
+        "Tro att du är undantaget som kommer att ändra honom.",
+        "Låtsas att du också vill ha något casual när du egentligen inte vill det."
+      ],
+      "dom": "När någon visar eller säger vem de är: lyssna första gången.",
+      "allvar": null
+    },
+    {
+      "id": "scen-pratar-om-ex",
+      "kategori": "signaler",
+      "titel": "Han pratar mycket om sitt ex",
+      "betyder": "Ett ex här och där är normalt, alla har en historia. Men om hon dyker upp i varannan mening, antingen som helgon eller som skurk, så bor hon fortfarande hyresfritt i hans huvud.",
+      "gor_sa_har": [
+        "Lägg märke till hur ofta och hur han pratar om henne.",
+        "Säg det rakt: \"Du pratar mycket om henne, är du klar med det?\""
+      ],
+      "gor_inte_sa_har": [
+        "Börja tävla med en person du aldrig träffat.",
+        "Leta upp henne på Instagram och jämföra er. (Vi vet. Men gör det inte.)"
+      ],
+      "dom": "Du är en dejt, inte en terapeut. Han får gå till en riktig.",
+      "allvar": null
+    },
+    {
+      "id": "scen-bara-sent",
+      "kategori": "signaler",
+      "titel": "Han vill bara ses sent på kvällen",
+      "betyder": "Om han bara hör av sig efter 22 och förslaget alltid är \"kom hit\" så vet du vad det handlar om. Det är okej om ni båda vill samma sak. Men om du vill ha mer så är det inte mer du får.",
+      "gor_sa_har": [
+        "Föreslå en tid när solen är uppe. Ett fik, en promenad, vad som helst.",
+        "Var ärlig mot dig själv om vad du vill och säg det till honom."
+      ],
+      "gor_inte_sa_har": [
+        "Hoppas att det ska bli mer om du bara är tillräckligt tillgänglig.",
+        "Säga ja kl 23:47 till något du hade sagt nej till kl 14."
+      ],
+      "dom": "Den som vill träffa dig vill göra det i dagsljus också.",
+      "allvar": null
+    },
+    {
+      "id": "scen-varm-kall",
+      "kategori": "signaler",
+      "titel": "Han är jättegullig ena dagen och iskall nästa",
+      "betyder": "Varm-kall-beteende gör att man fastnar. Man jagar den varma versionen och tror att det var man själv som gjorde något fel när den kalla kom. Men det är inte du som styr hans termostat.",
+      "gor_sa_har": [
+        "Ta det kalla lika seriöst som det varma. Båda är han.",
+        "Prata med en kompis om hur du mår av det här, inte bara om vad han gör."
+      ],
+      "gor_inte_sa_har": [
+        "Anstränga dig extra mycket för att få tillbaka den gulliga versionen.",
+        "Fundera på vad du gjorde för fel."
+      ],
+      "dom": "Du är ingen termostat. Han får reglera sin egen temperatur.",
+      "allvar": null
+    },
+    {
+      "id": "scen-ingen-etikett",
+      "kategori": "signaler",
+      "titel": "Vi har setts i tre månader men han vill inte \"sätta en etikett\" på det",
+      "betyder": "Ibland behöver folk tid, och det är okej. Men tre månader av \"vi ser vad det blir\" brukar betyda att han har det bekvämt precis som det är, och att det är du som undrar.",
+      "gor_sa_har": [
+        "Fråga rakt vad ni är, och säg vad du själv vill.",
+        "Lyssna på svaret, inte på vad du hoppas att han menar."
+      ],
+      "gor_inte_sa_har": [
+        "Vänta tyst i ett halvår till och hoppas att han tar upp det.",
+        "Säga att du \"inte heller bryr dig om etiketter\" om du gör det."
+      ],
+      "dom": "Det är inte för mycket begärt att få veta vad man är.",
+      "allvar": null
+    },
+    {
+      "id": "scen-skriva-forst",
+      "kategori": "initiativ",
+      "titel": "Ska jag skriva först?",
+      "betyder": "Ja, om du vill. Det finns ingen regel om att killen måste skriva först, och det har det aldrig gjort. Att visa intresse är inte desperat. Det som är värt att hålla koll på är om han svarar med samma energi.",
+      "gor_sa_har": [
+        "Skriv något enkelt och äkta. Gärna en fråga eller ett förslag.",
+        "Se sedan om han tar initiativ nästa gång. Det säger mer än det första svaret."
+      ],
+      "gor_inte_sa_har": [
+        "Lägg 45 minuter på att formulera \"hej, läget?\".",
+        "Spela ointresserad för att verka mer intressant."
+      ],
+      "dom": "Skriv. Det värsta som kan hända är att du får ett svar på din fråga.",
+      "allvar": null
+    },
+    {
+      "id": "scen-alltid-jag-planerar",
+      "kategori": "initiativ",
+      "titel": "Han planerar aldrig något, det är alltid jag",
+      "betyder": "Han hänger gärna med, men det är du som driver. Det kan vara bekvämlighet, blyghet eller lågt intresse, men oavsett vilket så bär du hela lasset.",
+      "gor_sa_har": [
+        "Säg det: \"Jag vill gärna att du föreslår något nästa gång.\"",
+        "Ta sedan ett steg tillbaka och se vad som händer."
+      ],
+      "gor_inte_sa_har": [
+        "Fortsätta planera allt och samtidigt bli mer och mer bitter i tysthet.",
+        "Testa honom i hemlighet genom att sluta höra av dig, utan att säga något."
+      ],
+      "dom": "Du är en dejt, inte en eventbyrå.",
+      "allvar": null
+    },
+    {
+      "id": "scen-staller-in",
+      "kategori": "initiativ",
+      "titel": "Han ställer in i sista minuten (igen)",
+      "betyder": "En gång kan hända vem som helst. Två gånger är ett mönster. Om han inte föreslår en ny tid själv var det inte planen som ställdes in, utan intresset.",
+      "gor_sa_har": [
+        "Säg \"okej, hör av dig när du kan\" och låt honom faktiskt göra det.",
+        "Säg ja till något annat roligt den kvällen."
+      ],
+      "gor_inte_sa_har": [
+        "Föreslå tre nya datum direkt och lova att du kan flytta på allt.",
+        "Sitta sminkad i soffan och vänta på att han ska ändra sig."
+      ],
+      "dom": "Din tid är inte en väntelista.",
+      "allvar": null
+    },
+    {
+      "id": "scen-fraga-ut",
+      "kategori": "initiativ",
+      "titel": "Jag vill fråga ut honom",
+      "betyder": "Gör det! Att fråga ut någon är modigt, och ett tydligt svar, oavsett vilket, är alltid bättre än att gå och undra i veckor.",
+      "gor_sa_har": [
+        "Var konkret: \"Vill du ta en fika på torsdag?\" fungerar bättre än \"vi borde ses nån gång\".",
+        "Om han säger nej har du fått ett svar och sparat massor av tid."
+      ],
+      "gor_inte_sa_har": [
+        "Gömma frågan i ett skämt så att du kan låtsas att du inte menade det.",
+        "Låta en kompis fråga åt dig. Det här är inte mellanstadiet."
+      ],
+      "dom": "Modigt är snyggt.",
+      "allvar": null
+    },
+    {
+      "id": "scen-ghostat-tillbaka",
+      "kategori": "spoken",
+      "titel": "Han ghostade men dyker upp igen efter tre veckor",
+      "betyder": "Hans andra plan sprack, han hade tråkigt, eller så såg han din nya profilbild. Ett \"hej, hur är läget?\" efter tre veckors tystnad är inte en ursäkt, det är en återkomst utan förklaring.",
+      "gor_sa_har": [
+        "Om du vill svara: fråga rakt vad som hände.",
+        "Du är inte skyldig honom något svar alls. Det är också ett okej svar."
+      ],
+      "gor_inte_sa_har": [
+        "Plocka upp precis där ni slutade som om ingenting hänt.",
+        "Bli glad som om du vunnit något. Du har fått tillbaka någon som valde att försvinna."
+      ],
+      "dom": "Spöken hör hemma i skräckfilmer, inte i din inkorg.",
+      "allvar": null
+    },
+    {
+      "id": "scen-hey-stranger",
+      "kategori": "spoken",
+      "titel": "Mitt ex skriver \"hey stranger\" sent på kvällen",
+      "betyder": "Klockan och formuleringen säger allt. Det här är ett test för att se om dörren fortfarande står på glänt. Det är sällan ett tecken på att han har förändrats.",
+      "gor_sa_har": [
+        "Påminn dig om varför det tog slut. Det fanns en anledning.",
+        "Sov på det. Om du fortfarande vill svara imorgon kan du göra det då."
+      ],
+      "gor_inte_sa_har": [
+        "Svara direkt med ett långt meddelande om allt du känt sedan dess.",
+        "Tro att \"hey stranger\" betyder \"jag har insett mitt misstag\"."
+      ],
+      "dom": "Vi går inte tillbaka. Vi går framåt. Och vi går och lägger oss.",
+      "allvar": null
+    },
+    {
+      "id": "scen-gillat-gammal-bild",
+      "kategori": "spoken",
+      "titel": "Han gillade en av mina bilder från 2021",
+      "betyder": "Han har alltså scrollat långt. Väldigt långt. Det betyder att han tänker på dig, men inte tillräckligt för att faktiskt skriva något.",
+      "gor_sa_har": [
+        "Skratta åt det med en kompis.",
+        "Om han vill något får han använda ord."
+      ],
+      "gor_inte_sa_har": [
+        "Gilla något från hans 2019 som svar.",
+        "Tolka det som ett kärleksbrev."
+      ],
+      "dom": "En like är inget samtal. Det är en tumme.",
+      "allvar": null
+    },
+    {
+      "id": "scen-tittar-stories",
+      "kategori": "digitalt",
+      "titel": "Han tittar på alla mina stories men skriver aldrig",
+      "betyder": "Han är nyfiken på dig, men inte tillräckligt för att ta ett steg. Att titta på stories kostar noll ansträngning. Han är i publiken, inte i ditt liv.",
+      "gor_sa_har": [
+        "Lägg upp det du vill, för din egen skull.",
+        "Vill du prata med honom så skriv. Annars: låt honom titta."
+      ],
+      "gor_inte_sa_har": [
+        "Lägga upp stories bara för att se om han tittar.",
+        "Kolla tittarlistan oftare än du dricker vatten."
+      ],
+      "dom": "Han har biljett till föreställningen, inte backstagepass.",
+      "allvar": null
+    },
+    {
+      "id": "scen-eld-emoji",
+      "kategori": "digitalt",
+      "titel": "Han svarade på min story med en eld-emoji",
+      "betyder": "Han tycker att du ser bra ut. Fint! Men en emoji är inte en konversation, och det är inte heller en inbjudan till något särskilt.",
+      "gor_sa_har": [
+        "Ta komplimangen. Du ser bra ut.",
+        "Vill du prata? Ställ en riktig fråga tillbaka och se om han hänger med."
+      ],
+      "gor_inte_sa_har": [
+        "Skicka tre emojis tillbaka och sedan vänta i två dagar.",
+        "Tro att en 🔥 betyder att han vill träffa din familj."
+      ],
+      "dom": "En emoji är en blinkning. Du vill ha ett samtal.",
+      "allvar": null
+    },
+    {
+      "id": "scen-aktiv-svarar-inte",
+      "kategori": "digitalt",
+      "titel": "Han är \"aktiv nu\" men svarar inte mig",
+      "betyder": "Ja, han är på telefonen. Ja, han har sett ditt meddelande. Nej, han svarar inte just nu. Det kan vara av helt vanliga skäl, eller så kan det vara ett tecken på var du står på hans lista.",
+      "gor_sa_har": [
+        "Stäng appen. Den gröna pricken är inte till för dig.",
+        "Ge honom chansen att svara när han svarar. Bedöm sedan helheten."
+      ],
+      "gor_inte_sa_har": [
+        "Skärmdumpa den gröna pricken som bevis.",
+        "Skriva \"ser att du är aktiv\"."
+      ],
+      "dom": "Den gröna pricken har förstört fler kvällar än något ex.",
+      "allvar": null
+    },
+    {
+      "id": "scen-scrollat-hans-ex",
+      "kategori": "digitalt",
+      "titel": "Jag har scrollat hans ex Instagram ända till 2019",
+      "betyder": "Det här har hänt alla. Det är okej. Men det du gör nu är att jämföra dig med en filtrerad version av en främling. Ingen vinner det.",
+      "gor_sa_har": [
+        "Lägg ner telefonen med lätta och försiktiga rörelser. Gilla ingenting.",
+        "Gör något som får dig att må bra på riktigt."
+      ],
+      "gor_inte_sa_har": [
+        "Börja klä dig eller sminka dig som hon.",
+        "Ta upp det med honom: \"Varför var ni i Kroatien 2019?\""
+      ],
+      "dom": "Du är huvudpersonen i din egen film. Hon är inte ens med i rollistan.",
+      "allvar": null
+    },
+    {
+      "id": "scen-svartsjuk-kompisar",
+      "kategori": "allvar",
+      "titel": "Han är svartsjuk på mina kompisar",
+      "betyder": "Att bli lite osäker ibland är mänskligt. Men om han blir sur när du träffar dina vänner, vill veta vem du är med hela tiden eller får dig att välja mellan honom och dem, så handlar det om kontroll. Det är inte ett bevis på kärlek.",
+      "gor_sa_har": [
+        "Fortsätt träffa dina vänner. De är inte ett hot mot ett sunt förhållande.",
+        "Prata med någon du litar på om hur det känns."
+      ],
+      "gor_inte_sa_har": [
+        "Välja bort dina kompisar för att slippa bråk.",
+        "Tro att det betyder att han älskar dig extra mycket."
+      ],
+      "dom": "Den som är bra för dig vill att du har ett liv, med vänner i.",
+      "allvar": {
+        "text": "Att någon vill styra vem du träffar är kontroll, inte kärlek. Du har rätt att ha kvar dina vänner. Om det här känns igen, prata med någon du litar på, eller läs mer och få stöd hos UMO.",
+        "lank": "https://www.umo.se/"
+      }
+    },
+    {
+      "id": "scen-tjatar",
+      "kategori": "allvar",
+      "titel": "Han tjatar om saker jag inte vill",
+      "betyder": "Ett nej är ett nej, även första gången. Om han fortsätter fråga, blir sur eller får dig att känna dig tråkig eller skyldig, så pressar han dig. Det spelar ingen roll om det gäller sex, alkohol, att ses eller något annat.",
+      "gor_sa_har": [
+        "Säg nej så tydligt du kan, och kom ihåg att du inte behöver förklara varför.",
+        "Gå därifrån om det känns obehagligt. Ring en kompis att hämta dig."
+      ],
+      "gor_inte_sa_har": [
+        "Gå med på något för att få det tjatet att sluta.",
+        "Tro att det är ditt fel för att du \"gav fel signaler\"."
+      ],
+      "dom": "Du är aldrig skyldig någon ett ja.",
+      "allvar": {
+        "text": "Tjat är en form av press, och samtycke som kommer efter tjat är inget riktigt samtycke. Du har alltid rätt att säga nej och ändra dig. Om något har hänt som inte kändes okej finns stöd att få, och det är aldrig ditt fel.",
+        "lank": "https://www.umo.se/"
+      }
+    },
+    {
+      "id": "scen-kollar-telefon",
+      "kategori": "allvar",
+      "titel": "Han vill läsa mina meddelanden och veta var jag är",
+      "betyder": "Att vilja dela platser eller titta i ens telefon \"för att det inte ska finnas några hemligheter\" låter kanske gulligt, men det är ett sätt att kontrollera. Tillit betyder att man inte behöver övervaka varandra.",
+      "gor_sa_har": [
+        "Det är okej att säga nej. Din telefon och dina samtal är dina.",
+        "Lägg märke till hur han reagerar när du säger nej. Det säger mycket."
+      ],
+      "gor_inte_sa_har": [
+        "Dela din position eller dina lösenord för att bevisa att du är lojal.",
+        "Radera saker i förväg så att han inte ska bli arg."
+      ],
+      "dom": "Kärlek behöver ingen GPS.",
+      "allvar": {
+        "text": "Att bli övervakad, få sin telefon genomgången eller behöva redovisa var man är hela tiden är kontroll. Det är inte okej, oavsett hur det förklaras. Prata med någon du litar på, eller läs mer och få stöd hos UMO.",
+        "lank": "https://www.umo.se/"
+      }
+    },
+    {
+      "id": "scen-tjatar-om-bilder",
+      "kategori": "allvar",
+      "titel": "Han tjatar om att jag ska skicka nakenbilder",
+      "betyder": "Om du säger nej och han fortsätter fråga, blir sur eller säger att \"alla gör det\", så pressar han dig. Det är aldrig okej. Det är också ett brott att sprida någons nakenbilder utan lov.",
+      "gor_sa_har": [
+        "Säg nej, och kom ihåg att du inte behöver förklara dig.",
+        "Om han hotar att sprida bilder: spara bevis, berätta för någon du litar på och kontakta polisen."
+      ],
+      "gor_inte_sa_har": [
+        "Skicka något för att han ska sluta tjata.",
+        "Skämmas om något redan har hänt. Det är han som gör fel, inte du."
+      ],
+      "dom": "Ditt nej räcker. Det behöver ingen förklaring.",
+      "allvar": {
+        "text": "Det är aldrig okej att någon pressar dig att skicka bilder. Om någon sprider eller hotar att sprida bilder på dig är det ett brott, och du kan polisanmäla det. Det är inte ditt fel. Stöd och mer information finns hos UMO.",
+        "lank": "https://www.umo.se/"
+      }
+    },
+    {
+      "id": "scen-blir-arg-skrammer",
+      "kategori": "allvar",
+      "titel": "Han blir arg och säger saker som skrämmer mig",
+      "betyder": "Om du börjar anpassa allt du gör och säger för att han inte ska bli arg, eller om du är rädd för honom, så är det inte ett vanligt bråk. Hot, att kasta saker eller att hålla fast dig är våld, även om han ber om ursäkt efteråt.",
+      "gor_sa_har": [
+        "Berätta för någon du litar på: en kompis, en förälder, en kurator.",
+        "Om du är i fara just nu: ring 112."
+      ],
+      "gor_inte_sa_har": [
+        "Hålla det hemligt för att skydda honom.",
+        "Tro att det blir bättre om du bara gör allt rätt."
+      ],
+      "dom": "Du ska aldrig behöva vara rädd för den du är tillsammans med.",
+      "allvar": {
+        "text": "Om du är rädd för någon du dejtar är det allvarligt, och du förtjänar hjälp. Ring 112 om du är i fara. Kvinnofridslinjen (020-50 50 50) är gratis och öppen dygnet runt. Mer stöd och information finns hos UMO.",
+        "lank": "https://www.umo.se/"
+      }
     }
   ]
 }

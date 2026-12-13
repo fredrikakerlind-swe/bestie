@@ -75,14 +75,17 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl status_bar "$UDID" override --time "23:47" --batteryLevel 100 --cellularBars 4 || true
           xcrun simctl install "$UDID" "$APP"
+          # Varje rad: filnamn|startargument. Listan finns i .github/screenshots.txt
           for MODE in light dark; do
             xcrun simctl ui "$UDID" appearance $MODE
-            for TAB in 0 1 2 3 4; do
-              xcrun simctl terminate "$UDID" se.bestie.last2347 || true
-              xcrun simctl launch "$UDID" se.bestie.last2347 -startTab $TAB
+            while IFS='|' read -r NAME ARGS; do
+              [ -z "$NAME" ] && continue
+              case "$NAME" in \#*) continue;; esac
+              xcrun simctl terminate "$UDID" se.bestie.last2347 </dev/null || true
+              xcrun simctl launch "$UDID" se.bestie.last2347 $ARGS </dev/null
               sleep 4
-              xcrun simctl io "$UDID" screenshot "ci-out/screens/tab${TAB}-${MODE}.png"
-            done
+              xcrun simctl io "$UDID" screenshot "ci-out/screens/${NAME}-${MODE}.png"
+            done < .github/screenshots.txt
           done
 
       - name: Sammanfattning
