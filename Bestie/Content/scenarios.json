@@ -1,0 +1,17 @@
+{
+  "kategorier": [
+    { "id": "tystnad", "namn": "Tystnad & svar", "ikon": "🦗" }
+  ],
+  "scenarier": [
+    {
+      "id": "scen-inte-hort-av-sig",
+      "kategori": "tystnad",
+      "titel": "Han har inte hört av sig på 3 dagar",
+      "betyder": "Han har haft tillgång till sin telefon. Han har scrollat. Han har sett memes. Han har valt att inte skriva.",
+      "gor_sa_har": ["Lev ditt liv. Seriöst, gå ut."],
+      "gor_inte_sa_har": ["Skriva tre meddelanden i rad som eskalerar från 'hej :)' till 'okej då'."],
+      "dom": "Den som vill, hör av sig.",
+      "allvar": null
+    }
+  ]
+}

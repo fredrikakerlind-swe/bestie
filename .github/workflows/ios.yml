@@ -1,0 +1,123 @@
+name: iOS build & test
+
+on:
+  push:
+    branches-ignore: [ci-results]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Välj senaste Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -v beta | sort -V | tail -1)
+          echo "Använder $XCODE"
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: Välj iPhone-simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys, re
+          devs = json.load(sys.stdin)["devices"]
+          best = None
+          for runtime, items in devs.items():
+              m = re.search(r"iOS-(\d+)-(\d+)", runtime)
+              if not m:
+                  continue
+              ver = (int(m.group(1)), int(m.group(2)))
+              for d in items:
+                  if re.fullmatch(r"iPhone \d+ Pro", d["name"]) or d["name"].startswith("iPhone"):
+                      score = (ver, "Pro" in d["name"] and "Max" not in d["name"])
+                      if best is None or score > best[0]:
+                          best = (score, d["udid"], d["name"], runtime)
+          print(best[1])
+          print(best[2], best[3], file=sys.stderr)
+          ')
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+
+      - name: Bygg och testa
+        id: test
+        run: |
+          set +e
+          mkdir -p ci-out
+          xcodebuild test \
+            -project Bestie.xcodeproj \
+            -scheme Bestie \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath build \
+            -resultBundlePath ci-out/Result.xcresult \
+            2>&1 | tee ci-out/xcodebuild.log
+          STATUS=${PIPESTATUS[0]}
+          echo "status=$STATUS" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Skärmdumpar (ljust och mörkt läge)
+        if: steps.test.outputs.status == '0'
+        run: |
+          set -x
+          UDID=${{ steps.sim.outputs.udid }}
+          APP=build/Build/Products/Debug-iphonesimulator/Bestie.app
+          mkdir -p ci-out/screens
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time "23:47" --batteryLevel 100 --cellularBars 4 || true
+          xcrun simctl install "$UDID" "$APP"
+          for MODE in light dark; do
+            xcrun simctl ui "$UDID" appearance $MODE
+            for TAB in 0 1 2 3 4; do
+              xcrun simctl terminate "$UDID" se.bestie.last2347 || true
+              xcrun simctl launch "$UDID" se.bestie.last2347 -startTab $TAB
+              sleep 4
+              xcrun simctl io "$UDID" screenshot "ci-out/screens/tab${TAB}-${MODE}.png"
+            done
+          done
+
+      - name: Sammanfattning
+        if: always()
+        run: |
+          {
+            echo "# CI-resultat"
+            echo
+            echo "- Commit: ${GITHUB_SHA}"
+            echo "- Branch: ${GITHUB_REF_NAME}"
+            echo "- xcodebuild exit status: ${{ steps.test.outputs.status }}"
+            echo
+            echo "## Kompileringsfel"
+            grep -E "(error|warning): " ci-out/xcodebuild.log | grep -v "^ld: warning" | sort -u | head -100 || true
+            echo
+            echo "## Tester"
+            grep -E "Test Case .* (failed|passed)|Executed [0-9]+ test|error: -\[|XCTAssert" ci-out/xcodebuild.log | head -200 || true
+            echo
+            echo "## Slutet av loggen"
+            tail -40 ci-out/xcodebuild.log || true
+          } > ci-out/SUMMARY.md
+          cat ci-out/SUMMARY.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publicera resultat till branchen ci-results
+        if: always()
+        run: |
+          rm -rf ci-out/Result.xcresult
+          cd ci-out
+          git init -q -b ci-results
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "CI för ${GITHUB_SHA} (${GITHUB_REF_NAME}), status ${{ steps.test.outputs.status }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ci-results
+
+      - name: Misslyckas om bygget eller testerna misslyckades
+        if: steps.test.outputs.status != '0'
+        run: exit 1

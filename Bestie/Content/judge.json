@@ -1,0 +1,9 @@
+{
+  "regler": {
+    "anklagande": ["Nej."],
+    "sent": ["Ingenting bra har skickats efter kl 01. Sov på saken."],
+    "for_langt": ["Det här är en novell. Korta ner."],
+    "for_mycket_tecken": ["Lugn."]
+  },
+  "uppmuntrande": ["Kort, tydligt, självsäkert. Skicka."]
+}

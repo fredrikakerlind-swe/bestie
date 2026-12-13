@@ -1,0 +1,10 @@
+{
+  "kort": [
+    {
+      "id": "flagga-planerar-dejt",
+      "beteende": "Han föreslår en dag, tid och plats för en dejt",
+      "flagga": "gron",
+      "forklaring": "En plan! Med detaljer! Det här är vad intresse ser ut som."
+    }
+  ]
+}
