@@ -1,10 +1,42 @@
 {
   "oversattningar": [
-    {
-      "id": "ov-dalig-pa-att-svara",
-      "fras": "Jag är dålig på att svara",
-      "betyder": "Jag är inte dålig på att svara till folk jag vill prata med.",
-      "typ": "klassiker"
-    }
+    { "id": "ov-dalig-pa-att-svara", "fras": "Jag är dålig på att svara", "betyder": "Jag är inte dålig på att svara till folk jag vill prata med.", "typ": "klassiker" },
+    { "id": "ov-vi-far-se", "fras": "Vi får se", "betyder": "Nej, men jag orkar inte säga nej.", "typ": "klassiker" },
+    { "id": "ov-inte-som-andra", "fras": "Jag är inte som andra killar", "betyder": "Jag är exakt som andra killar.", "typ": "klassiker" },
+    { "id": "ov-mycket-nu", "fras": "Jag har mycket just nu", "betyder": "Jag har tid för saker jag prioriterar. Du är inte en av dem just nu.", "typ": "klassiker" },
+    { "id": "ov-inte-redo", "fras": "Jag är inte redo för något seriöst", "betyder": "Exakt det. Tro på honom.", "typ": "klassiker" },
+    { "id": "ov-hey-stranger", "fras": "Hey stranger", "betyder": "Jag har tråkigt och kollar om dörren fortfarande står öppen.", "typ": "klassiker" },
+    { "id": "ov-du-uppe", "fras": "U up?", "betyder": "Jag vill inte prata. Jag vill inte heller ses i dagsljus.", "typ": "klassiker" },
+    { "id": "ov-ses-snart", "fras": "Vi måste ses snart!", "betyder": "Jag tycker om idén om dig, men jag tänker inte föreslå en dag.", "typ": "klassiker" },
+    { "id": "ov-galna-ex", "fras": "Alla mina ex är galna", "betyder": "Den gemensamma nämnaren i alla mina förhållanden är jag, men det har jag inte reflekterat över.", "typ": "klassiker" },
+    { "id": "ov-inget-drama", "fras": "Jag gillar inte drama", "betyder": "Jag vill slippa ta ansvar när jag gör något dumt.", "typ": "klassiker" },
+    { "id": "ov-chill", "fras": "Jag är ganska chill", "betyder": "Jag tänker inte planera något. Någonsin.", "typ": "klassiker" },
+    { "id": "ov-nu-somnade-jag", "fras": "Sorry, somnade!", "betyder": "Ibland sant. Om det är tredje gången den här veckan: inte sant.", "typ": "klassiker" },
+    { "id": "ov-overthinkar", "fras": "Du overthinkar", "betyder": "Det kan vara sant. Men om du overthinkar hela tiden kanske det är för att han är otydlig hela tiden.", "typ": "klassiker" },
+    { "id": "ov-ser-vart-det-tar-vagen", "fras": "Vi ser vart det tar vägen", "betyder": "Ingenstans, om det är upp till mig.", "typ": "klassiker" },
+    { "id": "ov-inte-bra-pa-kanslor", "fras": "Jag är inte så bra på känslor", "betyder": "Jag tänker inte bli bättre på det heller, så du får sänka dina förväntningar.", "typ": "klassiker" },
+    { "id": "ov-du-ar-for-bra", "fras": "Du är för bra för mig", "betyder": "Jag vill inte vara med dig, men jag vill att du ska tänka gott om mig när jag drar.", "typ": "klassiker" },
+    { "id": "ov-haha", "fras": "haha", "betyder": "Jag har inget mer att säga och vill avsluta samtalet. Artigt.", "typ": "klassiker" },
+    { "id": "ov-k", "fras": "k", "betyder": "Det här samtalet är inte det viktigaste i hans dag.", "typ": "klassiker" },
+    { "id": "ov-kollar-schemat", "fras": "Jag ska kolla mitt schema", "betyder": "Jag ska kolla om något bättre dyker upp.", "typ": "klassiker" },
+    { "id": "ov-inte-en-texter", "fras": "Jag är mer en sån som pratar IRL", "betyder": "Möjligen sant. Men då borde han föreslå att ni ses IRL.", "typ": "klassiker" },
+    { "id": "ov-tar-det-lugnt", "fras": "Jag vill ta det lugnt", "betyder": "Kan betyda precis det, och det är helt okej. Men om \"lugnt\" betyder att ni aldrig ses så är det inte lugnt, då är det stillastående.", "typ": "klassiker" },
+    { "id": "ov-du-ar-sa-mogen", "fras": "Du är så mogen för din ålder", "betyder": "Om han är märkbart äldre: en röd flagga. Folk i hans ålder ser igenom honom.", "typ": "klassiker" },
+    { "id": "ov-skojade-bara", "fras": "Jag skojade ju bara", "betyder": "Det var inte ett skämt, men jag vill inte ta ansvar för att det sårade dig.", "typ": "klassiker" },
+    { "id": "ov-inte-sur", "fras": "Jag är inte sur", "betyder": "Han är sur. Men det är hans sak att säga vad det handlar om.", "typ": "klassiker" },
+    { "id": "ov-du-hade-varit-perfekt", "fras": "I ett annat liv hade vi varit perfekta", "betyder": "I det här livet vill jag inte.", "typ": "klassiker" },
+    { "id": "ov-ingen-etikett", "fras": "Varför måste vi sätta en etikett på det?", "betyder": "För att jag ska slippa förpliktelser, medan du får förbli osäker.", "typ": "klassiker" },
+    { "id": "ov-tappade-telefonen", "fras": "Mobilen dog", "betyder": "I tre dagar? Telefoner kan laddas.", "typ": "klassiker" },
+
+    { "id": "ov-gron-lordag", "fras": "Vad gör du på lördag?", "betyder": "Han planerar något. Med dig. I förväg. Det här är ett gott tecken.", "typ": "gron" },
+    { "id": "ov-gron-tankte-pa-dig", "fras": "Såg det här och tänkte på dig", "betyder": "Du finns i hans tankar även när ni inte pratar. Det är fint.", "typ": "gron" },
+    { "id": "ov-gron-kom-du-hem", "fras": "Kom du hem okej?", "betyder": "Han bryr sig om att du har det bra. En liten fråga som säger mycket.", "typ": "gron" },
+    { "id": "ov-gron-hur-gick-det", "fras": "Hur gick det på din tenta/intervju/match?", "betyder": "Han kom ihåg vad som var viktigt för dig. Han lyssnar. Behåll.", "typ": "gron" },
+    { "id": "ov-gron-traffa-kompisar", "fras": "Jag vill att du ska träffa mina kompisar", "betyder": "Han vill ha med dig i sitt liv, inte gömma dig i det.", "typ": "gron" },
+    { "id": "ov-gron-forlat", "fras": "Förlåt, det var dumt av mig", "betyder": "En riktig ursäkt utan \"men\". Det är ovanligare än det borde vara, och värt mycket.", "typ": "gron" },
+    { "id": "ov-gron-ingen-stress", "fras": "Ingen stress, säg till när det passar dig", "betyder": "Han respekterar din tid och dina gränser. Grönt som en gräsmatta i juni.", "typ": "gron" },
+    { "id": "ov-gron-ar-det-okej", "fras": "Är det här okej för dig?", "betyder": "Han frågar i stället för att anta. Det heter respekt, och det är sexigt.", "typ": "gron" },
+    { "id": "ov-gron-sorry-sent-svar", "fras": "Sorry för sent svar, hade jobbdag från helvetet. Hur var din dag?", "betyder": "Han förklarar sig och frågar om dig. Han var upptagen, inte ointresserad.", "typ": "gron" },
+    { "id": "ov-gron-ses-igen", "fras": "Det var jättekul ikväll, vill ses igen", "betyder": "Inga spel, inga gissningar. Han säger vad han menar. Underbart.", "typ": "gron" }
   ]
 }
