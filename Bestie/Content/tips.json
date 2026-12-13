@@ -1,5 +1,164 @@
 {
   "rad": [
-    { "id": "tips-001", "text": "Om du måste fråga tre kompisar vad ett sms betyder, betyder det \"nej\"." }
+    {
+      "id": "tips-001",
+      "text": "Om du måste fråga tre kompisar vad ett sms betyder, betyder det \"nej\"."
+    },
+    {
+      "id": "tips-002",
+      "text": "Du är inte \"för mycket\". Han är för lite."
+    },
+    {
+      "id": "tips-003",
+      "text": "Den som vill träffa dig hittar en tid. Den som inte vill hittar en ursäkt."
+    },
+    {
+      "id": "tips-004",
+      "text": "Läs inte hans meddelande högt för gruppchatten med dramatisk röst. Okej, en gång då."
+    },
+    {
+      "id": "tips-005",
+      "text": "Det är inte ditt jobb att lista ut vad han menar. Det är hans jobb att säga det."
+    },
+    {
+      "id": "tips-006",
+      "text": "Ett \"kanske\" är oftast ett nej i jeans."
+    },
+    {
+      "id": "tips-007",
+      "text": "Ladda telefonen, inte honom med förväntningar."
+    },
+    {
+      "id": "tips-008",
+      "text": "Du behöver inte vinna. Du behöver bara inte förlora dig själv."
+    },
+    {
+      "id": "tips-009",
+      "text": "Om han hade velat, hade han gjort det. Ja, det är så enkelt."
+    },
+    {
+      "id": "tips-010",
+      "text": "Drick vatten. Svara inte på sms från ex efter midnatt. I den ordningen."
+    },
+    {
+      "id": "tips-011",
+      "text": "Ingen har någonsin ångrat att de inte skickade det där meddelandet klockan 02:14."
+    },
+    {
+      "id": "tips-012",
+      "text": "Var dig själv. Alla andra är redan tagna, och ärligt talat är du bättre."
+    },
+    {
+      "id": "tips-013",
+      "text": "Det är okej att gilla någon mycket. Det är inte okej att glömma bort att gilla dig själv."
+    },
+    {
+      "id": "tips-014",
+      "text": "Gruppchatten är din styrelse. Lyssna på den."
+    },
+    {
+      "id": "tips-015",
+      "text": "Den som ger dig ångest i inkorgen ger dig inte frid i livet."
+    },
+    {
+      "id": "tips-016",
+      "text": "Rätt person gör dig inte förvirrad. Rätt person gör dig glad."
+    },
+    {
+      "id": "tips-017",
+      "text": "Säg vad du vill. Värsta fallet: du får veta något du behövde veta."
+    },
+    {
+      "id": "tips-018",
+      "text": "Du är inte en option. Du är huvudrätten."
+    },
+    {
+      "id": "tips-019",
+      "text": "Om du känner dig ensam när du är med honom är det ett svar, inte en fas."
+    },
+    {
+      "id": "tips-020",
+      "text": "Gå ut och dansa. Seriöst. Det löser inget men det är jättekul."
+    },
+    {
+      "id": "tips-021",
+      "text": "Att lägga energi på någon som inte lägger energi på dig är som att hälla vatten i en sil."
+    },
+    {
+      "id": "tips-022",
+      "text": "Dina vänner fanns här innan honom och kommer finnas kvar efter. Ring dem."
+    },
+    {
+      "id": "tips-023",
+      "text": "Svara när du vill. Inte när en regel säger att du \"får\"."
+    },
+    {
+      "id": "tips-024",
+      "text": "Spela inte svårfångad. Var bara upptagen med ditt fantastiska liv."
+    },
+    {
+      "id": "tips-025",
+      "text": "Det är inte desperat att visa intresse. Det är desperat att visa intresse för någon som inte visar tillbaka."
+    },
+    {
+      "id": "tips-026",
+      "text": "En bra dejt ska kännas som en bra kväll, inte som en anställningsintervju."
+    },
+    {
+      "id": "tips-027",
+      "text": "Du får ändra dig. Om honom, om planen, om allt."
+    },
+    {
+      "id": "tips-028",
+      "text": "Den gröna pricken är inte ditt horoskop."
+    },
+    {
+      "id": "tips-029",
+      "text": "Ett nej till honom kan vara ett ja till dig själv."
+    },
+    {
+      "id": "tips-030",
+      "text": "Du ska inte behöva gissa om du är omtyckt."
+    },
+    {
+      "id": "tips-031",
+      "text": "Den som behandlar dig som ett alternativ får inte vara ditt förstahandsval."
+    },
+    {
+      "id": "tips-032",
+      "text": "Skärmdumpa inte för att analysera. Skärmdumpa för att skratta."
+    },
+    {
+      "id": "tips-033",
+      "text": "Det bästa svaret på blandade signaler är en tydlig signal: \"Hej då\"."
+    },
+    {
+      "id": "tips-034",
+      "text": "Smink och outfit är valfria. Självrespekt är obligatorisk."
+    },
+    {
+      "id": "tips-035",
+      "text": "Det finns ingen dejtingregel som slår \"var schysst och säg vad du menar\"."
+    },
+    {
+      "id": "tips-036",
+      "text": "Om han får dig att känna dig liten är han för liten för dig."
+    },
+    {
+      "id": "tips-037",
+      "text": "Du är huvudpersonen. Han är en bifigur tills motsatsen är bevisad."
+    },
+    {
+      "id": "tips-038",
+      "text": "Lägg ifrån dig telefonen och gör något som gör dig glad på riktigt. Typ nu."
+    },
+    {
+      "id": "tips-039",
+      "text": "Ingen ska behöva tjata på dig, och du ska inte behöva tjata på någon."
+    },
+    {
+      "id": "tips-040",
+      "text": "Kärlek ska kännas tryggt, inte som att stå på en isflak i april."
+    }
   ]
 }

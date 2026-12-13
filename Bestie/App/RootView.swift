@@ -50,10 +50,10 @@ struct RootView: View {
     private func tabContent(_ tab: AppTab) -> some View {
         switch tab {
         case .home: HomeView()
-        case .scenarios: ComingSoonView(title: tab.title, icon: tab.icon)
-        case .translator: ComingSoonView(title: tab.title, icon: tab.icon)
-        case .flags: ComingSoonView(title: tab.title, icon: tab.icon)
-        case .sendCheck: ComingSoonView(title: tab.title, icon: tab.icon)
+        case .scenarios: ScenariosView()
+        case .translator: TranslatorView()
+        case .flags: FlagsView()
+        case .sendCheck: SendCheckView()
         }
     }
 }
