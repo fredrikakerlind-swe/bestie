@@ -1,0 +1,46 @@
+{
+  "killar": [
+    {
+      "id": "dryg",
+      "namn": "Den dryge",
+      "emoji": "😒",
+      "beskrivning": "Svarar \"haha\" och \"ok\". Men så fort du drar dig undan: \"saknar dig typ\".",
+      "oppning": "Du har skickat ett meddelande till honom. Börja chatten!"
+    },
+    {
+      "id": "upptagen",
+      "namn": "Den upptagne",
+      "emoji": "⏳",
+      "beskrivning": "Har alltid \"mycket nu\". Vill gärna ses. Någon gång. Kanske.",
+      "oppning": "Försök få till en riktig träff. Lycka till."
+    },
+    {
+      "id": "spoket",
+      "namn": "Spöket",
+      "emoji": "👻",
+      "beskrivning": "Försvinner mitt i samtalet och dyker upp med \"hey stranger\".",
+      "oppning": "Han har varit tyst ett tag. Skriv något och se vad som händer."
+    },
+    {
+      "id": "sent",
+      "namn": "23:47-killen",
+      "emoji": "🌙",
+      "beskrivning": "Vaknar till liv när solen går ner. \"u up?\"",
+      "oppning": "Klockan är mycket. Han är vaken. Du med."
+    },
+    {
+      "id": "bergochdal",
+      "namn": "Berg- och dalbanan",
+      "emoji": "🎢",
+      "beskrivning": "Du är hans allt. Sedan är du ingenting. Sedan allt igen.",
+      "oppning": "Spänn fast dig. Skriv något."
+    },
+    {
+      "id": "schysst",
+      "namn": "Den schyssta",
+      "emoji": "💚",
+      "beskrivning": "Svarar ordentligt, frågar saker och föreslår träffar. Så här känns det när det är bra.",
+      "oppning": "Han verkar faktiskt trevlig. Säg hej!"
+    }
+  ]
+}

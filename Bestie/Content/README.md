@@ -9,6 +9,7 @@ All text i appen ligger i de här fem filerna. Du kan ändra och lägga till inn
 | `flags.json` | Korten i flaggspelet | Fliken **Flaggor** |
 | `tips.json` | Korta bästisråd | **Dagens bästisråd** på Hem |
 | `judge.json` | Svaren i "Ska jag skicka det?" | Fliken **Ska jag skicka?** |
+| `personas.json` | Kill-typerna i "Träna chatt" | **Träna chatt** på Hem |
 
 ## Så här funkar JSON (det viktigaste)
 
@@ -27,7 +28,7 @@ Varje post har ett `id`, till exempel `"scen-inte-hort-av-sig"`.
 - Id:t måste vara **unikt i hela appen**.
 - **Ändra aldrig id på en post som redan finns.** Favoriterna sparas med hjälp av id:t, så om det ändras försvinner posten ur folks favoriter. Texten kan du däremot ändra fritt.
 - Använd små bokstäver, siffror och bindestreck, och skriv a/o i stället för å/ä/ö.
-- Börja med rätt prefix: `scen-`, `ov-`, `flagga-` eller `tips-`.
+- Börja med rätt prefix: `scen-`, `ov-`, `flagga-` eller `tips-`. (Undantag: killarna i `personas.json`, se nedan.)
 
 ---
 
@@ -145,3 +146,24 @@ Varje lista kan innehålla flera svar, och appen slumpar mellan dem. Själva reg
 | `uppmuntrande` | Inget av ovanstående. |
 
 Om flera regler gäller samtidigt används den som står högst upp i tabellen.
+
+## personas.json
+
+```json
+{
+  "killar": [
+    {
+      "id": "dryg",
+      "namn": "Den dryge",
+      "emoji": "😒",
+      "beskrivning": "Visas på kortet där man väljer kille.",
+      "oppning": "Visas överst i chatten."
+    }
+  ]
+}
+```
+
+Här styr du bara hur killen **presenteras** i appen. Hur han **beter sig** i chatten beskrivs på servern, i `server/src/personas.ts`, med samma `id`.
+
+- Vill du lägga till en ny kille måste du lägga in honom på båda ställena och sedan köra `npx wrangler deploy` i mappen `server`.
+- Vill du bara ändra hur en kille beter sig räcker det att ändra i `personas.ts` och köra `npx wrangler deploy`. Då behöver du inte bygga om appen.

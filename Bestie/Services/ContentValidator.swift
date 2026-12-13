@@ -9,13 +9,14 @@ enum ContentValidator {
         translations: [Translation],
         flagCards: [FlagCard],
         tips: [Tip],
-        judgeTexts: JudgeTexts
+        judgeTexts: JudgeTexts,
+        personas: [ChatPersona] = []
     ) -> [String] {
         var problems: [String] = []
 
         // Id:n måste vara unika i hela appen, eftersom favoriter sparas per id.
         let allIDs = categories.map(\.id) + scenarios.map(\.id) + translations.map(\.id)
-            + flagCards.map(\.id) + tips.map(\.id)
+            + flagCards.map(\.id) + tips.map(\.id) + personas.map(\.id)
         var seen = Set<String>()
         for id in allIDs {
             if id.trimmingCharacters(in: .whitespaces).isEmpty {
@@ -52,6 +53,10 @@ enum ContentValidator {
         }
         for tip in tips where tip.text.isBlank {
             problems.append("Rådet \"\(tip.id)\" är tomt.")
+        }
+
+        for persona in personas where persona.name.isBlank || persona.description.isBlank || persona.opening.isBlank {
+            problems.append("Killen \"\(persona.id)\" i personas.json har ett tomt fält.")
         }
 
         let rules = judgeTexts.rules

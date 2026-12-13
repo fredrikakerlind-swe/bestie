@@ -28,6 +28,13 @@ struct HomeView: View {
                         DailyTipCard(tip: tip)
                     }
 
+                    NavigationLink {
+                        PersonaPickerView()
+                    } label: {
+                        TrainChatCard()
+                    }
+                    .buttonStyle(.plain)
+
                     favoritesSection
                 }
                 .padding()
@@ -96,6 +103,28 @@ struct HomeView: View {
             }
             .card(Theme.lavender)
         }
+    }
+}
+
+struct TrainChatCard: View {
+    var body: some View {
+        HStack(spacing: 14) {
+            Text("💬")
+                .font(.system(size: 40))
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Träna chatt")
+                    .font(.title3.weight(.bold))
+                Text("Öva på att stå på dig mot en dryg kille. Bästisen hejar på.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .card(Theme.peach)
     }
 }
 

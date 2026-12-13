@@ -9,6 +9,7 @@ final class ContentStore {
     private(set) var translations: [Translation] = []
     private(set) var flagCards: [FlagCard] = []
     private(set) var tips: [Tip] = []
+    private(set) var personas: [ChatPersona] = []
     private(set) var judgeTexts = JudgeTexts(
         rules: .init(accusing: ["Nej."], lateNight: ["Sov på saken."], tooLong: ["Korta ner."], tooManyMarks: ["Lugn."]),
         encouraging: ["Skicka."]
@@ -49,6 +50,9 @@ final class ContentStore {
         if let texts = attempt(JudgeTexts.self, "judge") {
             judgeTexts = texts
         }
+        if let file = attempt(PersonaFile.self, "personas") {
+            personas = file.personas
+        }
 
         problems += ContentValidator.validate(
             categories: categories,
@@ -56,7 +60,8 @@ final class ContentStore {
             translations: translations,
             flagCards: flagCards,
             tips: tips,
-            judgeTexts: judgeTexts
+            judgeTexts: judgeTexts,
+            personas: personas
         )
         self.problems = problems
     }
