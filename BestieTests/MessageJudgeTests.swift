@@ -56,7 +56,7 @@ final class MessageJudgeTests: XCTestCase {
     func testAccusingUsesAccusingTexts() {
         var generator = SeededGenerator(seed: 7)
         let verdict = judge.judge("varför svarar du inte", at: time(14), using: &generator)
-        XCTAssertEqual(verdict, .init(rule: .accusing, text: "Nej."))
+        XCTAssertEqual(verdict, MessageJudge.Verdict(rule: .accusing, text: "Nej."))
     }
 
     // MARK: - Sent på natten

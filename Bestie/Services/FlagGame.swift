@@ -24,12 +24,12 @@ struct FlagGame {
 
     /// Slumpar fram en ny runda ur hela högen.
     static func newRound<R: RandomNumberGenerator>(
-        from deck: [FlagCard], size: Int = roundSize, using generator: inout R
+        from deck: [FlagCard], size: Int = FlagGame.roundSize, using generator: inout R
     ) -> FlagGame {
         FlagGame(cards: Array(deck.shuffled(using: &generator).prefix(size)))
     }
 
-    static func newRound(from deck: [FlagCard], size: Int = roundSize) -> FlagGame {
+    static func newRound(from deck: [FlagCard], size: Int = FlagGame.roundSize) -> FlagGame {
         var generator = SystemRandomNumberGenerator()
         return newRound(from: deck, size: size, using: &generator)
     }
