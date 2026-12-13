@@ -4,3 +4,6 @@ ci-out/
 *.xcuserstate
 xcuserdata/
 .DS_Store
+
+# Server-adress och app-token för Träna chatt. Skapas lokalt, se server/README.md.
+Bestie/Config/ChatConfig.plist

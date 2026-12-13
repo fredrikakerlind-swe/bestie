@@ -1,0 +1,10 @@
+name = "bestie-chat"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Inga loggar av meddelanden. Hemligheterna läggs in med:
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put APP_TOKEN
+[observability]
+enabled = false
