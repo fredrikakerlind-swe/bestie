@@ -1,10 +1,46 @@
 {
   "kort": [
-    {
-      "id": "flagga-planerar-dejt",
-      "beteende": "Han föreslår en dag, tid och plats för en dejt",
-      "flagga": "gron",
-      "forklaring": "En plan! Med detaljer! Det här är vad intresse ser ut som."
-    }
+    { "id": "flagga-planerar-dejt", "beteende": "Han föreslår en dag, tid och plats för en dejt", "flagga": "gron", "forklaring": "En plan! Med detaljer! Det här är vad intresse ser ut som." },
+    { "id": "flagga-fragar-om-dig", "beteende": "Han ställer följdfrågor när du berättar något", "flagga": "gron", "forklaring": "Han lyssnar på riktigt, i stället för att bara vänta på sin tur att prata." },
+    { "id": "flagga-kommer-ihag", "beteende": "Han kommer ihåg namnet på din kompis som du nämnde en gång", "flagga": "gron", "forklaring": "Han tar in det du säger. Det är en sällsynt superkraft." },
+    { "id": "flagga-trevlig-mot-personal", "beteende": "Han är trevlig mot servitören", "flagga": "gron", "forklaring": "Hur någon behandlar folk de inte behöver imponera på säger allt." },
+    { "id": "flagga-respekterar-nej", "beteende": "Du säger nej till något och han säger \"okej, inga problem\"", "flagga": "gron", "forklaring": "Han respekterar ett nej direkt, utan tjat och utan att bli sur. Så ska det vara." },
+    { "id": "flagga-ber-om-ursakt", "beteende": "Han ber om ursäkt utan att lägga till ett \"men\"", "flagga": "gron", "forklaring": "En riktig ursäkt. Utan bortförklaring. Skriv upp datumet." },
+    { "id": "flagga-hor-av-sig-efter-dejt", "beteende": "Han skriver efter dejten och säger att han hade kul", "flagga": "gron", "forklaring": "Inga spel och ingen tre-dagars-regel. Bara ärlighet. Grönt." },
+    { "id": "flagga-gillar-dina-vanner", "beteende": "Han är glad när du träffar dina kompisar", "flagga": "gron", "forklaring": "Han vill att du ska ha ett liv utöver honom. Det är tryggt." },
+    { "id": "flagga-staller-in-och-foreslar-nytt", "beteende": "Han måste ställa in men föreslår direkt en ny tid", "flagga": "gron", "forklaring": "Saker händer. Det viktiga är att han tar ansvar för att det blir av ändå." },
+    { "id": "flagga-tydlig", "beteende": "Han säger rakt ut vad han vill ha", "flagga": "gron", "forklaring": "Tydlighet är snällt. Du slipper gissa." },
+    { "id": "flagga-hjarta-for-sina-vanner", "beteende": "Han har vänner sedan länge som han pratar fint om", "flagga": "gron", "forklaring": "Han kan behålla relationer över tid. Det är ett gott tecken." },
+    { "id": "flagga-fragar-om-okej", "beteende": "Han frågar om något är okej innan han gör det", "flagga": "gron", "forklaring": "Att fråga i stället för att anta är respekt. Och det är attraktivt." },
+    { "id": "flagga-hejar-pa-dig", "beteende": "Han peppar dig inför något som är viktigt för dig", "flagga": "gron", "forklaring": "Han vill att det ska gå bra för dig. Behåll." },
+    { "id": "flagga-erkanner-fel", "beteende": "Han säger \"det hade du rätt i\"", "flagga": "gron", "forklaring": "Han kan ha fel utan att det blir en kris. Det är mognad." },
+    { "id": "flagga-tar-det-i-din-takt", "beteende": "Han säger \"vi tar det i din takt\" och menar det", "flagga": "gron", "forklaring": "Han låter dig sätta tempot. Det är så trygghet känns." },
+    { "id": "flagga-pratar-om-terapi", "beteende": "Han berättar att han jobbat på sig själv, typ i terapi", "flagga": "gron", "forklaring": "Självinsikt! Så länge han inte använder terapiord för att vinna diskussioner." },
+    { "id": "flagga-presenterar-dig", "beteende": "Han presenterar dig för sina kompisar", "flagga": "gron", "forklaring": "Du är inte en hemlighet. Du är en del av hans liv." },
+    { "id": "flagga-svarar-inom-rimlig-tid", "beteende": "Han svarar inte direkt men hör alltid av sig samma dag", "flagga": "gron", "forklaring": "Han har ett liv och han bryr sig. Båda kan vara sant samtidigt." },
+    { "id": "flagga-delar-sina-kanslor", "beteende": "Han säger att han blev ledsen i stället för att surna till", "flagga": "gron", "forklaring": "Han kan prata om känslor. Det gör allting enklare." },
+    { "id": "flagga-bryr-sig-om-hemvag", "beteende": "Han frågar om du kom hem okej", "flagga": "gron", "forklaring": "En liten fråga som visar att han bryr sig om dig även när ni inte är tillsammans." },
+
+    { "id": "flagga-bara-sent", "beteende": "Han hör bara av sig efter kl 23", "flagga": "rod", "forklaring": "Han är intresserad av dig, men bara i mörker. Du förtjänar dagsljus." },
+    { "id": "flagga-alla-ex-galna", "beteende": "Han säger att alla hans ex är galna", "flagga": "rod", "forklaring": "Om alla ex är galna är det dags att titta på den gemensamma nämnaren." },
+    { "id": "flagga-ghostar-och-kommer-tillbaka", "beteende": "Han försvinner i veckor och kommer tillbaka som om inget hänt", "flagga": "rod", "forklaring": "Han hör av sig när han har tråkigt, och du är ingen pausunderhållning." },
+    { "id": "flagga-elak-mot-personal", "beteende": "Han är otrevlig mot servitören", "flagga": "rod", "forklaring": "Så kommer han att behandla dig när förälskelsen lagt sig." },
+    { "id": "flagga-staller-in-ofta", "beteende": "Han ställer in i sista minuten för tredje gången", "flagga": "rod", "forklaring": "En gång är otur. Tre gånger är ett svar." },
+    { "id": "flagga-skryter", "beteende": "Han pratar om sig själv hela dejten och ställer inga frågor", "flagga": "rod", "forklaring": "Du var publik, inte en dejt. Nästa." },
+    { "id": "flagga-hot-and-cold", "beteende": "Han är jättegullig ena dagen och iskall nästa", "flagga": "rod", "forklaring": "Det där är en berg- och dalbana, inte en relation. Kliv av." },
+    { "id": "flagga-skojade-bara", "beteende": "Han säger något sårande och sedan \"skojade bara, va\"", "flagga": "rod", "forklaring": "Ett skämt som bara är roligt för en av er är inget skämt." },
+    { "id": "flagga-love-bombing", "beteende": "Han säger att han älskar dig efter en vecka", "flagga": "rod", "forklaring": "Så snabba känslor handlar sällan om dig. De handlar om att få dig att hänga med snabbt." },
+    { "id": "flagga-hemlig", "beteende": "Han vill inte att ni syns tillsammans eller lägger upp något", "flagga": "rod", "forklaring": "Om du måste vara hemlig, fråga dig själv vem det är du hålls hemlig för." },
+    { "id": "flagga-gor-narr-av-intressen", "beteende": "Han gör narr av det du tycker om", "flagga": "rod", "forklaring": "Han behöver inte gilla samma saker som du, men han ska respektera att du gillar dem." },
+    { "id": "flagga-aldrig-hans-fel", "beteende": "Det är aldrig hans fel, alltid någon annans", "flagga": "rod", "forklaring": "Den som aldrig tar ansvar kommer att lägga skulden på dig också, förr eller senare." },
+    { "id": "flagga-jamfor-med-ex", "beteende": "Han jämför dig med sitt ex", "flagga": "rod", "forklaring": "Du är inte en uppföljare. Du är din egen film." },
+    { "id": "flagga-uppe-svarar-inte", "beteende": "Han är aktiv på alla appar men svarar aldrig dig", "flagga": "rod", "forklaring": "Han har tid. Han lägger den bara inte på dig." },
+    { "id": "flagga-dricker-for-mycket", "beteende": "Varje dejt slutar med att han är full", "flagga": "rod", "forklaring": "Om han inte kan träffa dig nykter är det inte du han vill träffa." },
+
+    { "id": "flagga-svartsjuk-vanner", "beteende": "Han blir sur när du träffar dina kompisar", "flagga": "rod", "forklaring": "Att vilja styra vem du träffar är kontroll, inte kärlek. Behåll dina vänner. De är viktiga.", "allvar": true },
+    { "id": "flagga-kollar-telefon", "beteende": "Han vill läsa dina meddelanden \"bara för att\"", "flagga": "rod", "forklaring": "Din telefon och dina samtal är dina. Tillit betyder att man inte behöver övervaka varandra.", "allvar": true },
+    { "id": "flagga-tjatar-efter-nej", "beteende": "Han fortsätter fråga efter att du sagt nej", "flagga": "rod", "forklaring": "Ett nej är ett nej, första gången. Tjat är press, och det är aldrig okej.", "allvar": true },
+    { "id": "flagga-vill-veta-var-du-ar", "beteende": "Han vill att du delar din position hela tiden", "flagga": "rod", "forklaring": "Att alltid behöva redovisa var man är kallas övervakning. Det är kontroll, oavsett hur det förklaras.", "allvar": true },
+    { "id": "flagga-blir-arg-skrammer", "beteende": "Han blir så arg att du blir rädd", "flagga": "rod", "forklaring": "Du ska aldrig behöva vara rädd för den du dejtar. Prata med någon du litar på. Är du i fara: ring 112.", "allvar": true }
   ]
 }
