@@ -1,9 +1,38 @@
 {
   "regler": {
-    "anklagande": ["Nej."],
-    "sent": ["Ingenting bra har skickats efter kl 01. Sov på saken."],
-    "for_langt": ["Det här är en novell. Korta ner."],
-    "for_mycket_tecken": ["Lugn."]
+    "anklagande": [
+      "Nej.",
+      "Nej. Lägg ifrån dig telefonen och gå långsamt därifrån.",
+      "Det här meddelandet har aldrig, i historien, fått någon att svara snabbare.",
+      "Vill han prata så pratar han. Spara din energi till någon som vill."
+    ],
+    "sent": [
+      "Ingenting bra har skickats efter kl 01. Sov på saken.",
+      "Klockan är mitt i natten. Det här är morgondagens problem. Sov.",
+      "Natt-du har dåligt omdöme. Låt morgon-du bestämma.",
+      "Spara utkastet i huvudet, inte i hans inkorg. God natt."
+    ],
+    "for_langt": [
+      "Det här är en novell. Korta ner.",
+      "Det här ska skickas till ett förlag, inte till en kille. Korta ner till tre meningar.",
+      "Om det behövs en scrollbar är det för långt. Säg det viktigaste och sluta där.",
+      "Fint skrivet. Men det här samtalet tar man IRL, inte i ett sms."
+    ],
+    "for_mycket_tecken": [
+      "Lugn.",
+      "Andas. Ett frågetecken räcker. Det gör det alltid.",
+      "Så många utropstecken låter mer som en kris än som ett meddelande.",
+      "Interpunktionen skriker. Låt den sänka rösten."
+    ]
   },
-  "uppmuntrande": ["Kort, tydligt, självsäkert. Skicka."]
+  "uppmuntrande": [
+    "Kort, tydligt, självsäkert. Skicka.",
+    "Det här låter som du. Bra.",
+    "Inga konstigheter. Kör.",
+    "Bästisen godkänner. Tryck på skicka och lägg sedan ifrån dig telefonen.",
+    "Det här är ett helt vanligt, trevligt meddelande. Du är redo.",
+    "Godkänt! Och oavsett vad han svarar är du fortfarande fantastisk.",
+    "Skicka. Och kom ihåg att hans svar säger mer om honom än om dig.",
+    "Ärligt och schysst. Det är den bästa strategin som finns."
+  ]
 }
