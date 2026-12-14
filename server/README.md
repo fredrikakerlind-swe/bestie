@@ -34,7 +34,7 @@ I `wrangler.toml` väljs modell för varje funktion:
 
 **Säkerhetskontrollen** körs samtidigt som det vanliga svaret och frågar bara: tyder texten på att något allvarligt händer? Om den eller huvudsvaret säger ja blir det `allvar: true`, och appen visar stödkontakterna. Kontrollen lades till efter att Haiku missade ett fall (rädsla för hans reaktion) i säkerhetstestet. Den kostar ungefär 0,1 öre per meddelande och gör inget svar långsammare.
 
-Saknas en variabel används `claude-opus-5-5` (säkerhetskontrollen: `claude-haiku-5-5`). Den skarpa Workern kör Opus. Test-Workern (`[env.test]`, namn `bestie-chat-test`) kör `claude-haiku-5-5` överallt.
+Saknas en variabel används `claude-opus-5-5` (säkerhetskontrollen: `claude-haiku-5-5`). Båda Workrarna kör Haiku sedan säkerhetstestet gick 23 av 23 (14 december 2026). Test-Workern (`[env.test]`, namn `bestie-chat-test`) kör `claude-haiku-5-5` överallt.
 
 Haiku 5.5 har ingen server-side fallback. Om Haiku vägrar svara (`stop_reason: "refusal"`) gör Workern därför ett nytt försök med Opus. Det syns som `"reserv": true` i loggen.
 
@@ -42,6 +42,7 @@ Haiku 5.5 har ingen server-side fallback. Om Haiku vägrar svara (`stop_reason: 
 
 - **Träna chatt:** automatisk cache. Systemprompten och chatten hittills läses från cache nästa tur.
 - **Fråga bästisen:** systemprompten cachas. Den är densamma för alla.
+- **Säkerhetskontrollen:** systemprompten cachas (ca 760 tokens med schemat).
 - **Sammanfattning:** ingen cache. Prompten är kortare än minimigränsen (512 tokens för Opus 5.5 och Haiku 5.5) och används en gång per pass.
 
 Att cachen fungerar syns i loggen: `cache_write` > 0 första gången och `cache_read` > 0 därefter.

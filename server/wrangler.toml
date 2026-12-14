@@ -15,12 +15,14 @@ compatibility_flags = ["nodejs_compat"]
 [observability]
 enabled = false
 
-# Skarpa Workern: den som testgruppen använder i dag.
+# Skarpa Workern: den som testgruppen använder.
+# Haiku överallt sedan säkerhetstestet gick 23/23 (14 dec 2026). Tillbaka till Opus:
+# byt "claude-haiku-5-5" till "claude-opus-5-5" nedan och kör npx wrangler deploy.
 [vars]
-MODEL_TRAINING_CHAT = "claude-opus-5-5"
-MODEL_TRAINING_SUMMARY = "claude-opus-5-5"
-MODEL_ASK_BESTIE = "claude-opus-5-5"
-MODEL_MEMORY_ADVICE = "claude-opus-5-5"
+MODEL_TRAINING_CHAT = "claude-haiku-5-5"
+MODEL_TRAINING_SUMMARY = "claude-haiku-5-5"
+MODEL_ASK_BESTIE = "claude-haiku-5-5"
+MODEL_MEMORY_ADVICE = "claude-haiku-5-5"
 MODEL_SAFETY_CHECK = "claude-haiku-5-5"
 
 # Test-Workern (bestie-chat-test). Läggs ut med: npx wrangler deploy --env test

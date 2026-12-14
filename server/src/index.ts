@@ -504,7 +504,7 @@ async function safetyCheck(client: Anthropic, env: Env, text: string): Promise<b
       system: SAFETY_PROMPT,
       messages: [{ role: "user", content: text }],
       schema: SAFETY_SCHEMA,
-      cache: "none", // Prompten är under 512 tokens, så den kan ändå inte cachas.
+      cache: "system", // Ca 760 tokens med schemat: över minimigränsen 512, så den cachas.
     });
     return result?.allvar === true;
   } catch {
