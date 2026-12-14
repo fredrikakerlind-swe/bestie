@@ -62,4 +62,5 @@ struct RootView: View {
     RootView()
         .environment(ContentStore())
         .environment(FavoritesStore())
+        .environment(ContextStore())
 }

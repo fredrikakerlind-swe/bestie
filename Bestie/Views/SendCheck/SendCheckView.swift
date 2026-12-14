@@ -4,6 +4,7 @@ import UIKit
 /// Fliken "Ska jag skicka det?". Utkastet finns bara i minnet, sparas aldrig och töms när man lämnar fliken.
 struct SendCheckView: View {
     @Environment(ContentStore.self) private var content
+    @Environment(ContextStore.self) private var memory
     @Environment(\.scenePhase) private var scenePhase
     @State private var draft = ""
     @State private var verdict: MessageJudge.Verdict?
@@ -11,6 +12,8 @@ struct SendCheckView: View {
     @State private var isReviewing = false
     @State private var reviewError: String?
     @State private var showJudgeConsent = false
+    @State private var showContextEditor = false
+    @State private var currentLogID: UUID?
     @AppStorage("judgeConsent") private var hasJudgeConsent = false
     @FocusState private var editorFocused: Bool
 
@@ -25,6 +28,10 @@ struct SendCheckView: View {
                     Text("Klistra in eller skriv ditt utkast. Bästisen säger vad hon tycker innan du gör något du ångrar.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
+
+                    if config != nil {
+                        ContextCard { showContextEditor = true }
+                    }
 
                     editor
 
@@ -88,6 +95,9 @@ struct SendCheckView: View {
             review = nil
             reviewError = nil
         }
+        .sheet(isPresented: $showContextEditor) {
+            ContextEditorView()
+        }
         .sheet(isPresented: $showJudgeConsent) {
             JudgeConsentView {
                 hasJudgeConsent = true
@@ -104,8 +114,12 @@ struct SendCheckView: View {
             if review.serious {
                 SeriousBox(text: "\(review.verdict)\n\nÄr du i fara: ring 112. Kvinnofridslinjen 020-50 50 50 och Mind Självmordslinjen 90101 är öppna dygnet runt.")
             } else {
-                ReviewCard(review: review) { suggestion in
+                ReviewCard(review: review, heCanReply: memory.context.lastWriter != .him) { suggestion in
                     draft = suggestion
+                } heReplied: {
+                    memory.heReplied()
+                    self.review = nil
+                    askBestie()
                 }
                 .transition(.scale(scale: 0.9).combined(with: .opacity))
             }
@@ -154,7 +168,13 @@ struct SendCheckView: View {
         Task {
             defer { isReviewing = false }
             do {
-                let result = try await ChatService(config: config).review(draft: text)
+                let logID = currentLogID
+                let result = try await ChatService(config: config).review(
+                    draft: text,
+                    context: memory.context,
+                    pattern: memory.pattern(excluding: logID)
+                )
+                if let logID { memory.setAITone(result.tone, for: logID) }
                 // Har hon hunnit ändra texten under tiden gäller svaret inte längre.
                 if draft == text { review = result }
             } catch {
@@ -197,7 +217,12 @@ struct SendCheckView: View {
 
     private func evaluate() {
         editorFocused = false
+        let isNewDraft = verdict == nil
         verdict = judge.judge(draft)
+        // Bästisens minne: bara tid och dom loggas, aldrig texten.
+        if isNewDraft, let verdict {
+            currentLogID = memory.logDraft(rule: verdict.rule)
+        }
     }
 
     private func clear() {
@@ -211,7 +236,9 @@ struct SendCheckView: View {
 /// Bästisens AI-svar, med förslag på bättre formulering.
 struct ReviewCard: View {
     let review: DraftReview
+    var heCanReply = false
     let useSuggestion: (String) -> Void
+    var heReplied: (() -> Void)? = nil
     @State private var copied = false
 
     private var heading: (String, Color, Color) {
@@ -261,6 +288,14 @@ struct ReviewCard: View {
                     .font(.footnote.weight(.semibold))
                     .sensoryFeedback(.success, trigger: copied)
                 }
+            }
+
+            if heCanReply, review.tone != .send, let heReplied {
+                Button(action: heReplied) {
+                    Label("Han har svarat nu! Fråga igen", systemImage: "bubble.left.and.text.bubble.right")
+                        .font(.footnote.weight(.semibold))
+                }
+                .padding(.top, 2)
             }
         }
         .card(heading.2)
@@ -338,4 +373,5 @@ struct VerdictCard: View {
 #Preview {
     SendCheckView()
         .environment(ContentStore())
+        .environment(ContextStore())
 }

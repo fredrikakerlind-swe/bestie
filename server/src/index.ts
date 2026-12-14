@@ -258,6 +258,44 @@ const JUDGE_SCHEMA = {
 interface JudgeRequest {
   utkast: string;
   klockan: string;
+  lage: Record<string, string | number> | null;
+  monster: Record<string, number> | null;
+}
+
+const LAGE_KEYS = ["pratat", "skrev_senast", "har_han_svarat", "initiativ", "setts_irl", "anteckning", "uppdaterat_for_timmar_sedan"];
+const MONSTER_KEYS = [
+  "utkast_senaste_dygnet",
+  "utkast_senaste_veckan",
+  "utkast_mellan_01_och_05_senaste_veckan",
+  "dom_skicka_inte_senaste_veckan",
+  "dom_justera_senaste_veckan",
+  "dom_skicka_senaste_veckan",
+  "timmar_sedan_forra_utkastet",
+];
+
+/** Tar bara med kända fält, med rimliga längder och värden. */
+function pick(
+  source: unknown,
+  keys: string[],
+  allowString: boolean,
+): Record<string, string | number> | null {
+  if (!source || typeof source !== "object") return null;
+  const out: Record<string, string | number> = {};
+  for (const key of keys) {
+    const value = (source as Record<string, unknown>)[key];
+    if (typeof value === "number" && Number.isFinite(value) && value >= 0 && value < 100000) {
+      out[key] = Math.round(value);
+    } else if (allowString && typeof value === "string" && value.trim()) {
+      out[key] = value.trim().slice(0, 300);
+    }
+  }
+  return Object.keys(out).length ? out : null;
+}
+
+function describe(record: Record<string, string | number>): string {
+  return Object.entries(record)
+    .map(([key, value]) => `- ${key.replace(/_/g, " ")}: ${value}`)
+    .join("\n");
 }
 
 interface Judgement {
@@ -268,19 +306,32 @@ interface Judgement {
 }
 
 function validateJudge(body: unknown): JudgeRequest | null {
-  const b = body as { utkast?: unknown; klockan?: unknown } | null;
+  const b = body as { utkast?: unknown; klockan?: unknown; lage?: unknown; monster?: unknown } | null;
   if (!b || typeof b.utkast !== "string") return null;
   const utkast = b.utkast.trim();
   if (!utkast || utkast.length > MAX_CHARS) return null;
   const klockan = typeof b.klockan === "string" && /^\d{2}:\d{2}$/.test(b.klockan) ? b.klockan : "okänd";
-  return { utkast, klockan };
+  return {
+    utkast,
+    klockan,
+    lage: pick(b.lage, LAGE_KEYS, true),
+    monster: pick(b.monster, MONSTER_KEYS, false) as Record<string, number> | null,
+  };
+}
+
+function judgeMessage(request: JudgeRequest): string {
+  const parts = [`Klockan: ${request.klockan}`];
+  if (request.lage) parts.push(`Läget (ifyllt av henne):\n${describe(request.lage)}`);
+  if (request.monster) parts.push(`Mönstret (från hennes tidigare frågor):\n${describe(request.monster)}`);
+  parts.push(`Utkast:\n${request.utkast}`);
+  return parts.join("\n\n");
 }
 
 async function judge(client: Anthropic, request: JudgeRequest): Promise<Judgement> {
   const result = await ask<Judgement>(
     client,
     JUDGE_PROMPT,
-    [{ role: "user", content: `Klockan: ${request.klockan}\n\nUtkast:\n${request.utkast}` }],
+    [{ role: "user", content: judgeMessage(request) }],
     JUDGE_SCHEMA,
   );
   if (!result) {

@@ -15,6 +15,31 @@ struct ChatService {
     struct JudgePayload: Codable {
         let utkast: String
         let klockan: String
+        var lage: ContextPayload? = nil
+        var monster: DraftPattern? = nil
+    }
+
+    /// "Läget med honom" som text till servern. Bara det hon fyllt i, utan namn.
+    struct ContextPayload: Codable, Equatable {
+        var pratat: String?
+        var skrev_senast: String?
+        var har_han_svarat: String?
+        var initiativ: String?
+        var setts_irl: String?
+        var anteckning: String?
+        var uppdaterat_for_timmar_sedan: Int?
+
+        init?(_ context: DatingContext, now: Date) {
+            guard !context.isEmpty else { return nil }
+            pratat = context.talkingFor?.rawValue
+            skrev_senast = context.lastWriter?.rawValue
+            har_han_svarat = context.replyStatus?.rawValue
+            initiativ = context.initiative?.rawValue
+            setts_irl = context.metIRL?.rawValue
+            let note = context.note.trimmingCharacters(in: .whitespacesAndNewlines)
+            anteckning = note.isEmpty ? nil : String(note.prefix(DatingContext.maxNoteLength))
+            uppdaterat_for_timmar_sedan = context.updatedAt.map { max(0, Int(now.timeIntervalSince($0) / 3600)) }
+        }
     }
 
     static let maxDraftLength = 1000
@@ -49,15 +74,25 @@ struct ChatService {
     }
 
     /// Skickar ett utkast för bedömning. Utkastet skickas en gång och sparas ingenstans.
-    func review(draft: String, at date: Date = .now) async throws -> DraftReview {
-        try await post(path: "judge", payload: Self.judgePayload(draft: draft, at: date))
+    func review(
+        draft: String, at date: Date = .now, context: DatingContext? = nil, pattern: DraftPattern? = nil
+    ) async throws -> DraftReview {
+        try await post(path: "judge", payload: Self.judgePayload(draft: draft, at: date, context: context, pattern: pattern))
     }
 
-    static func judgePayload(draft: String, at date: Date, calendar: Calendar = .current) -> JudgePayload {
+    static func judgePayload(
+        draft: String, at date: Date, calendar: Calendar = .current,
+        context: DatingContext? = nil, pattern: DraftPattern? = nil
+    ) -> JudgePayload {
         let parts = calendar.dateComponents([.hour, .minute], from: date)
         let clock = String(format: "%02d:%02d", parts.hour ?? 0, parts.minute ?? 0)
         let text = String(draft.trimmingCharacters(in: .whitespacesAndNewlines).prefix(maxDraftLength))
-        return JudgePayload(utkast: text, klockan: clock)
+        return JudgePayload(
+            utkast: text,
+            klockan: clock,
+            lage: context.flatMap { ContextPayload($0, now: date) },
+            monster: pattern
+        )
     }
 
     func makeRequest<P: Encodable>(path: String, payload: P) throws -> URLRequest {
