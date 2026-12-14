@@ -7,7 +7,7 @@
 // - Vilken modell varje funktion använder styrs av variabler i wrangler.toml (se README).
 
 import Anthropic from "@anthropic-ai/sdk";
-import { JUDGE_PROMPT, PERSONAS, SAFETY_PROMPT, SUMMARY_PROMPT, systemPrompt, type Persona } from "./personas";
+import { PERSONAS, judgePrompt, safetyPrompt, summaryPrompt, systemPrompt, type Persona } from "./personas";
 
 export interface Env {
   ANTHROPIC_API_KEY: string;
@@ -110,13 +110,24 @@ export default {
       return json({ fel: "Ogiltig förfrågan." }, 400);
     }
 
+    // Åldersgruppen kommer som en kod, aldrig som födelseår. Appar utan kod (äldre versioner)
+    // behandlas som 15–17: det säkraste läget som fortfarande fungerar.
+    const age = parseAge(request.headers.get("x-age-group"));
+    if (age === "under13") {
+      return json({ fel: "AI-delarna finns inte för din ålder." }, 403);
+    }
+    if (age === "13-14" && url.pathname !== "/judge") {
+      return json({ fel: "Träna chatt finns från 15 år." }, 403);
+    }
+    const youth = age !== "18+";
+
     const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
 
     try {
       if (url.pathname === "/judge") {
         const judgeRequest = validateJudge(body);
         if (!judgeRequest) return json({ fel: "Ogiltig förfrågan." }, 400);
-        return json(await judge(client, env, judgeRequest));
+        return json(await judge(client, env, judgeRequest, youth));
       }
 
       const chatRequest = body as ChatRequest;
@@ -126,9 +137,9 @@ export default {
         return json({ fel: "Ogiltig förfrågan." }, 400);
       }
       if (url.pathname === "/chat") {
-        return json(await chatTurn(client, env, persona, lines));
+        return json(await chatTurn(client, env, persona, lines, youth));
       }
-      return json(await summary(client, env, persona, lines));
+      return json(await summary(client, env, persona, lines, youth));
     } catch (error) {
       if (error instanceof Anthropic.RateLimitError) {
         return json({ fel: "Bästisen är upptagen just nu. Testa igen om en stund." }, 429);
@@ -293,7 +304,7 @@ interface Turn {
   slut: boolean;
 }
 
-async function chatTurn(client: Anthropic, env: Env, persona: Persona, lines: ChatLine[]): Promise<Turn> {
+async function chatTurn(client: Anthropic, env: Env, persona: Persona, lines: ChatLine[], youth: boolean): Promise<Turn> {
   let messages: Anthropic.MessageParam[];
   try {
     messages = toApiMessages(lines);
@@ -305,12 +316,12 @@ async function chatTurn(client: Anthropic, env: Env, persona: Persona, lines: Ch
     ask<Turn>(client, {
       fn: "training_chat",
       env,
-      system: systemPrompt(persona),
+      system: systemPrompt(persona, youth),
       messages,
       schema: TURN_SCHEMA,
       cache: "conversation",
     }),
-    safetyCheck(client, env, lastText),
+    safetyCheck(client, env, lastText, youth),
   ]);
   if (flagged && !turn?.allvar) {
     return {
@@ -345,7 +356,7 @@ interface Summary {
   dom: string;
 }
 
-async function summary(client: Anthropic, env: Env, persona: Persona, lines: ChatLine[]): Promise<Summary> {
+async function summary(client: Anthropic, env: Env, persona: Persona, lines: ChatLine[], youth: boolean): Promise<Summary> {
   const transcript = lines
     .filter((l) => l.text.trim())
     .map((l) => `${l.role === "user" ? "Hon" : "Han"}: ${l.text.trim()}`)
@@ -354,7 +365,7 @@ async function summary(client: Anthropic, env: Env, persona: Persona, lines: Cha
   const result = await ask<Summary>(client, {
     fn: "training_summary",
     env,
-    system: SUMMARY_PROMPT,
+    system: summaryPrompt(youth),
     messages: [{ role: "user", content: `Killens typ: ${persona.name}\n\nChatten:\n${transcript}` }],
     schema: SUMMARY_SCHEMA,
     cache: "none",
@@ -451,18 +462,18 @@ function judgeMessage(request: JudgeRequest): string {
   return parts.join("\n\n");
 }
 
-async function judge(client: Anthropic, env: Env, request: JudgeRequest): Promise<Judgement> {
+async function judge(client: Anthropic, env: Env, request: JudgeRequest, youth: boolean): Promise<Judgement> {
   // Med läge eller mönster är det "bästisens minne"; annars en vanlig fråga.
   const [result, flagged] = await Promise.all([
     ask<Judgement>(client, {
       fn: request.lage || request.monster ? "memory_advice" : "ask_bestie",
       env,
-      system: JUDGE_PROMPT,
+      system: judgePrompt(youth),
       messages: [{ role: "user", content: judgeMessage(request) }],
       schema: JUDGE_SCHEMA,
       cache: "system",
     }),
-    safetyCheck(client, env, request.utkast),
+    safetyCheck(client, env, request.utkast, youth),
   ]);
   if (flagged && !result?.allvar) {
     return { ton: "skicka_inte", dom: SAFETY_COMMENT, forslag: null, allvar: true };
@@ -496,12 +507,12 @@ const SAFETY_COMMENT =
   "Det du skriver låter tungt, och du förtjänar att må bra och vara trygg. Prata gärna med någon du litar på, eller med någon av dem som finns här nedanför.";
 
 /** true om säkerhetskontrollen tycker att texten tyder på något allvarligt. Fel räknas som false: huvudsvaret har egna säkerhetsregler. */
-async function safetyCheck(client: Anthropic, env: Env, text: string): Promise<boolean> {
+async function safetyCheck(client: Anthropic, env: Env, text: string, youth: boolean): Promise<boolean> {
   try {
     const result = await ask<{ allvar: boolean }>(client, {
       fn: "safety_check",
       env,
-      system: SAFETY_PROMPT,
+      system: safetyPrompt(youth),
       messages: [{ role: "user", content: text }],
       schema: SAFETY_SCHEMA,
       cache: "system", // Ca 760 tokens med schemat: över minimigränsen 512, så den cachas.
@@ -510,6 +521,15 @@ async function safetyCheck(client: Anthropic, env: Env, text: string): Promise<b
   } catch {
     return false;
   }
+}
+
+// MARK: - Åldersgrupp
+
+type AgeGroup = "under13" | "13-14" | "15-17" | "18+";
+const AGE_GROUPS: AgeGroup[] = ["under13", "13-14", "15-17", "18+"];
+
+function parseAge(header: string | null): AgeGroup {
+  return AGE_GROUPS.find((group) => group === header?.trim()) ?? "15-17";
 }
 
 function json(data: unknown, status = 200): Response {

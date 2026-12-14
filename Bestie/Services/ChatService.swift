@@ -63,6 +63,8 @@ struct ChatService {
     }
 
     let config: ChatConfig
+    /// Skickas som kod i huvudet `x-age-group` (till exempel "15-17"), aldrig som födelseår.
+    var ageGroup: AgeGroup? = nil
     var session: URLSession = .shared
 
     func send(persona: ChatPersona, lines: [Line]) async throws -> ChatTurn {
@@ -101,6 +103,9 @@ struct ChatService {
         request.timeoutInterval = 60
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue(config.appToken, forHTTPHeaderField: "x-app-token")
+        if let ageGroup {
+            request.setValue(ageGroup.rawValue, forHTTPHeaderField: "x-age-group")
+        }
         request.httpBody = try JSONEncoder().encode(payload)
         return request
     }

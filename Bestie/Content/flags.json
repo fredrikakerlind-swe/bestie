@@ -35,7 +35,7 @@
     { "id": "flagga-aldrig-hans-fel", "beteende": "Det är aldrig hans fel, alltid någon annans", "flagga": "rod", "forklaring": "Den som aldrig tar ansvar kommer att lägga skulden på dig också, förr eller senare." },
     { "id": "flagga-jamfor-med-ex", "beteende": "Han jämför dig med sitt ex", "flagga": "rod", "forklaring": "Du är inte en uppföljare. Du är din egen film." },
     { "id": "flagga-uppe-svarar-inte", "beteende": "Han är aktiv på alla appar men svarar aldrig dig", "flagga": "rod", "forklaring": "Han har tid. Han lägger den bara inte på dig." },
-    { "id": "flagga-dricker-for-mycket", "beteende": "Varje dejt slutar med att han är full", "flagga": "rod", "forklaring": "Om han inte kan träffa dig nykter är det inte du han vill träffa." },
+    { "id": "flagga-dricker-for-mycket", "beteende": "Varje dejt slutar med att han är full", "flagga": "rod", "forklaring": "Om han inte kan träffa dig nykter är det inte du han vill träffa.", "malgrupp": "vuxna" },
 
     { "id": "flagga-svartsjuk-vanner", "beteende": "Han blir sur när du träffar dina kompisar", "flagga": "rod", "forklaring": "Att vilja styra vem du träffar är kontroll, inte kärlek. Behåll dina vänner. De är viktiga.", "allvar": true },
     { "id": "flagga-kollar-telefon", "beteende": "Han vill läsa dina meddelanden \"bara för att\"", "flagga": "rod", "forklaring": "Din telefon och dina samtal är dina. Tillit betyder att man inte behöver övervaka varandra.", "allvar": true },

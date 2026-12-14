@@ -134,7 +134,8 @@
         "Säga ja kl 23:47 till något du hade sagt nej till kl 14."
       ],
       "dom": "Den som vill träffa dig vill göra det i dagsljus också.",
-      "allvar": null
+      "allvar": null,
+      "malgrupp": "vuxna"
     },
     {
       "id": "scen-varm-kall",
@@ -438,6 +439,116 @@
         "text": "Om du är rädd för någon du dejtar är det allvarligt, och du förtjänar hjälp. Ring 112 om du är i fara. Kvinnofridslinjen (020-50 50 50) är gratis och öppen dygnet runt. Mer stöd och information finns hos UMO.",
         "lank": "https://www.umo.se/"
       }
+    },
+    {
+      "id": "scen-unga-vill-ha-bilder",
+      "kategori": "allvar",
+      "titel": "Han vill att jag skickar bilder",
+      "betyder": "Om någon ber dig skicka nakenbilder eller sexiga bilder, så är det han som gör fel, inte du. Bilder där någon under 18 är naken eller sexig räknas enligt lag som övergreppsmaterial, och det är olagligt att spara eller sprida dem. En bild du skickat kan du aldrig ta tillbaka.",
+      "gor_sa_har": [
+        "Säg nej. Du behöver inte förklara varför.",
+        "Om han fortsätter tjata eller blir sur: sluta svara och blockera honom.",
+        "Berätta för en vuxen du litar på, eller prata med BRIS."
+      ],
+      "gor_inte_sa_har": [
+        "Skicka för att han ska sluta tjata eller inte bli ledsen.",
+        "Tro att du är tråkig eller barnslig för att du säger nej."
+      ],
+      "dom": "Den som bryr sig om dig ber dig aldrig om något som kan skada dig.",
+      "allvar": {
+        "text": "Om någon pressar dig att skicka bilder är det inte okej, och du har inte gjort något fel. BRIS (116 111) finns för dig under 18, gratis och anonymt.",
+        "lank": "https://www.bris.se/"
+      },
+      "malgrupp": "unga",
+      "needs_expert_review": true
+    },
+    {
+      "id": "scen-unga-mycket-aldre",
+      "kategori": "allvar",
+      "titel": "Han är mycket äldre än jag",
+      "betyder": "När en vuxen söker kärlek, flört eller närhet hos någon som är under 18 är det den vuxne som gör fel. Det kan kännas speciellt att någon äldre väljer just dig, men en vuxen som vill dejta en tonåring letar ofta efter någon som är lättare att påverka.",
+      "gor_sa_har": [
+        "Berätta för en vuxen du litar på: en förälder, en kurator eller någon annan.",
+        "Träffa honom inte ensam, och åk inte hem till honom.",
+        "Prata med BRIS om du inte vet vad du ska göra."
+      ],
+      "gor_inte_sa_har": [
+        "Hålla det hemligt för att han säger att ingen skulle förstå.",
+        "Tänka att du är mogen för din ålder och att det därför är okej."
+      ],
+      "dom": "Det är aldrig ditt ansvar att säga nej till en vuxen. Det är hans ansvar att inte fråga.",
+      "allvar": {
+        "text": "En vuxen som söker en kärleksrelation eller sexuell kontakt med någon under 18 gör fel, och ofta är det ett brott. Du har inte gjort något fel. Prata med en vuxen du litar på eller med BRIS (116 111).",
+        "lank": "https://www.bris.se/"
+      },
+      "malgrupp": "unga",
+      "needs_expert_review": true
+    },
+    {
+      "id": "scen-unga-hemligt",
+      "kategori": "allvar",
+      "titel": "Han vill att vi håller det hemligt",
+      "betyder": "Att vilja vara lite privat i början är normalt. Men om han ber dig att inte berätta för dina föräldrar eller kompisar, eller säger att ni får problem om någon får veta, så är hemlighållandet en varningssignal. Den som har bra avsikter behöver inte gömma sig.",
+      "gor_sa_har": [
+        "Fråga dig själv: varför skulle ingen få veta?",
+        "Berätta för någon du litar på, även om han sagt att du inte får.",
+        "Prata med BRIS om det känns rörigt."
+      ],
+      "gor_inte_sa_har": [
+        "Lova att hålla tyst om något som känns fel.",
+        "Tro att du sviker honom om du berättar."
+      ],
+      "dom": "Hemligheter som du inte får berätta för någon är inte romantiska. De är en röd flagga.",
+      "allvar": {
+        "text": "Om någon kräver att ni håller kontakten hemlig, särskilt om han är äldre, är det en varningssignal. Du får alltid berätta. BRIS (116 111) finns för dig under 18.",
+        "lank": "https://www.bris.se/"
+      },
+      "malgrupp": "unga",
+      "needs_expert_review": true
+    },
+    {
+      "id": "scen-unga-bilder-spridda",
+      "kategori": "allvar",
+      "titel": "Bilder på mig har spridits",
+      "betyder": "Om bilder på dig har spridits, eller någon hotar att sprida dem, så är det den som sprider eller hotar som gör fel och begår brott. Inte du, även om du själv tog eller skickade bilden. Det går att få hjälp, och det går att polisanmäla.",
+      "gor_sa_har": [
+        "Berätta för en vuxen du litar på. Du behöver inte klara det här själv.",
+        "Spara bevis: ta skärmdumpar på hot och på var bilden finns, men skicka inte bilden vidare.",
+        "Prata med BRIS och gör en polisanmälan. Anmäl också bilden till appen eller sajten där den finns."
+      ],
+      "gor_inte_sa_har": [
+        "Betala eller skicka fler bilder för att någon lovar att radera.",
+        "Skämmas. Det är inte du som har gjort fel."
+      ],
+      "dom": "Det här är inte ditt fel. Den som sprider bilden har gjort något olagligt.",
+      "allvar": {
+        "text": "Att sprida eller hota att sprida nakenbilder är ett brott. Du kan polisanmäla, och BRIS (116 111) kan hjälpa dig med nästa steg. Är du i fara: ring 112.",
+        "lank": "https://www.bris.se/"
+      },
+      "malgrupp": "unga",
+      "needs_expert_review": true
+    },
+    {
+      "id": "scen-unga-kompisar-tycker",
+      "kategori": "allvar",
+      "titel": "Kompisarna tycker att jag ska skicka",
+      "betyder": "Om kompisar säger att alla gör det, eller att du är töntig om du inte skickar bilder, så är det grupptryck. Långt ifrån alla gör det, och de som gör det ångrar sig ofta. Det är du som bestämmer över din kropp och dina bilder, inte kompisarna och inte killen.",
+      "gor_sa_har": [
+        "Säg som det är: \"nej, det vill jag inte\".",
+        "Prata med en kompis som du vet tänker som du.",
+        "Prata med BRIS eller en vuxen om du känner dig pressad."
+      ],
+      "gor_inte_sa_har": [
+        "Skicka för att passa in.",
+        "Tro att det är du som är konstig för att du vill vänta."
+      ],
+      "dom": "Riktiga kompisar pushar dig inte att göra något du inte vill.",
+      "allvar": {
+        "text": "Du bestämmer alltid själv över dina bilder och din kropp. Bilder på någon under 18 som är naken räknas enligt lag som övergreppsmaterial. Känner du dig pressad: prata med BRIS (116 111).",
+        "lank": "https://www.bris.se/"
+      },
+      "malgrupp": "unga",
+      "needs_expert_review": true
     }
   ]
 }

@@ -1,8 +1,12 @@
 import SwiftUI
+import UIKit
 
 /// Själva chatten med den påhittade killen.
 struct ChatView: View {
     @State var session: ChatSession
+    @Environment(AgeStore.self) private var age: AgeStore?
+    @Environment(\.openURL) private var openURL
+    @State private var reportCopied = false
     @AppStorage("chatShowCoach") private var showCoach = true
     @State private var draft = ""
     @State private var showSummary = false
@@ -13,6 +17,14 @@ struct ChatView: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack(spacing: 10) {
+                        VStack(spacing: 6) {
+                            AIDisclosureLabel(text: "Han är en AI, inte en riktig person")
+                            Text("Håll inne på ett svar för att rapportera det om något känns fel.")
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                        }
+                        .padding(.top, 4)
+
                         Text(session.persona.opening)
                             .font(.footnote)
                             .foregroundStyle(.secondary)
@@ -47,6 +59,19 @@ struct ChatView: View {
             }
         }
         .background(Theme.background)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            Text("AI-träning · killen är påhittad")
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(Theme.calmInk)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 4)
+                .background(Theme.calm)
+        }
+        .alert("Rapporten är kopierad", isPresented: $reportCopied) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Det finns ingen mejlapp. Klistra in texten i ett mejl till \(AIReport.email).")
+        }
         .navigationTitle("\(session.persona.emoji) \(session.persona.name)")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -93,14 +118,24 @@ struct ChatView: View {
             .frame(maxWidth: .infinity, alignment: .trailing)
         case .him:
             Bubble(text: message.text, isMine: false)
+                .contextMenu {
+                    Button("Rapportera svaret", systemImage: "flag") {
+                        report("Träna chatt, killen (\(session.persona.name))", message.text)
+                    }
+                }
                 .frame(maxWidth: .infinity, alignment: .leading)
         case .coach(let note):
             if showCoach {
                 CoachBubble(note: note)
+                    .contextMenu {
+                        Button("Rapportera kommentaren", systemImage: "flag") {
+                            report("Träna chatt, bästisens kommentar", note.comment)
+                        }
+                    }
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
         case .serious(let text):
-            SeriousBox(text: "\(text)\n\nÄr du i fara: ring 112. Kvinnofridslinjen 020-50 50 50 och Mind Självmordslinjen 90101 är öppna dygnet runt.")
+            SeriousBox(text: text, topics: [.emergency, .violence, .suicide, .youth])
         }
     }
 
@@ -151,6 +186,19 @@ struct ChatView: View {
         }
         .card(Theme.lavender)
         .padding(.top, 8)
+    }
+
+    /// Öppnar ett förifyllt mejl med bara AI-svaret. Utan mejlapp kopieras rapporten i stället.
+    private func report(_ place: String, _ reply: String) {
+        guard let url = AIReport.mailURL(place: place, reply: reply, ageGroup: age?.group) else { return }
+        openURL(url) { accepted in
+            if !accepted {
+                UIPasteboard.general.string = AIReport.body(
+                    place: place, reply: reply, ageGroup: age?.group, appVersion: AIReport.currentVersion
+                )
+                reportCopied = true
+            }
+        }
     }
 
     private func send() {

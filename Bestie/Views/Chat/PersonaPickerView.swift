@@ -3,6 +3,7 @@ import SwiftUI
 /// Välj vilken typ av kille du vill träna på.
 struct PersonaPickerView: View {
     @Environment(ContentStore.self) private var content
+    @Environment(AgeStore.self) private var age: AgeStore?
     @AppStorage("chatConsent") private var hasConsented = false
     @State private var showConsent = false
     @State private var selected: ChatPersona?
@@ -15,7 +16,12 @@ struct PersonaPickerView: View {
                 Text("Öva på att stå på dig mot en påhittad kille. Bästisen kommenterar dina svar under tiden.")
                     .foregroundStyle(.secondary)
 
-                if config == nil {
+                AIDisclosureLabel(text: "Killarna och bästisen här är en AI, inte riktiga personer")
+
+                if age?.group?.allowsTrainingChat == false {
+                    Text("Träna chatt finns från 15 år.")
+                        .card(Theme.peach)
+                } else if config == nil {
                     notConfigured
                 } else {
                     ForEach(content.personas) { persona in
@@ -43,7 +49,7 @@ struct PersonaPickerView: View {
         .navigationTitle("Träna chatt")
         .navigationDestination(item: $selected) { persona in
             if let config {
-                ChatView(session: ChatSession(persona: persona, service: ChatService(config: config)))
+                ChatView(session: ChatSession(persona: persona, service: ChatService(config: config, ageGroup: age?.group)))
             }
         }
         .sheet(isPresented: $showConsent) {
@@ -100,7 +106,7 @@ struct ChatConsentView: View {
                 Text("Innan du börjar")
                     .font(.title.bold())
                 Label {
-                    Text("Den här delen av appen använder internet. Det du skriver skickas till en AI (Claude från Anthropic) som spelar killen och bästisen.")
+                    Text("Killen du chattar med är en AI, inte en riktig person. Det du skriver skickas till en AI (Claude från Anthropic) som spelar killen och bästisen.")
                 } icon: {
                     Image(systemName: "network")
                 }

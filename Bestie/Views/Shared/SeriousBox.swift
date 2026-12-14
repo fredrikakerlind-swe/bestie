@@ -1,9 +1,10 @@
 import SwiftUI
 
-/// Lugn ruta för allvarliga ämnen: inga skämt, ett rakt råd och en länk till umo.se.
+/// Lugn ruta för allvarliga ämnen: inga skämt, ett rakt råd, en länk och stödkontakter.
 struct SeriousBox: View {
     let text: String
     var link: URL = SeriousNote.defaultLink
+    var topics: Set<SupportContact.Topic> = [.emergency, .violence, .youth]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -14,10 +15,11 @@ struct SeriousBox: View {
                 .font(.body)
                 .fixedSize(horizontal: false, vertical: true)
             Link(destination: link) {
-                Label("Läs mer och få stöd på UMO", systemImage: "arrow.up.right.square")
+                Label("Läs mer och få stöd", systemImage: "arrow.up.right.square")
                     .font(.subheadline.weight(.semibold))
             }
             .tint(Theme.calmInk)
+            SupportContactsView(topics: topics)
         }
         .card(Theme.calm)
     }

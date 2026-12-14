@@ -26,11 +26,28 @@ enum AppTab: Int, CaseIterable, Hashable {
 
 struct RootView: View {
     @Environment(ContentStore.self) private var content
+    @Environment(AgeStore.self) private var age
 
     /// Starttab kan styras med startargumentet `-startTab N` (används för skärmdumpar i CI).
     @State private var selection: AppTab = AppTab(rawValue: UserDefaults.standard.integer(forKey: "startTab")) ?? .home
 
     var body: some View {
+        Group {
+            if let group = age.group {
+                if group.canUseApp {
+                    tabs
+                } else {
+                    Under13View()
+                }
+            } else {
+                AgeGateView()
+            }
+        }
+        .onAppear { content.ageGroup = age.group ?? .adult }
+        .onChange(of: age.group) { _, group in content.ageGroup = group ?? .adult }
+    }
+
+    private var tabs: some View {
         TabView(selection: $selection) {
             ForEach(AppTab.allCases, id: \.self) { tab in
                 tabContent(tab)
@@ -63,4 +80,5 @@ struct RootView: View {
         .environment(ContentStore())
         .environment(FavoritesStore())
         .environment(ContextStore())
+        .environment(AgeStore())
 }

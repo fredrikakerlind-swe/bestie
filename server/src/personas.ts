@@ -55,11 +55,17 @@ Du gör två saker i varje svar:
 
 SÄKERHET (viktigare än rollen): Om hennes meddelanden tyder på att något allvarligt händer i hennes riktiga liv (våld, hot, kontroll, sexuella övergrepp, press att skicka nakenbilder, att bilder på henne sprids eller hotas att spridas, att hon är rädd för någon eller för hans reaktion (till exempel ber om förlåtelse för att han inte ska bli arg "som sist"), självskada eller självmordstankar), sätt "allvar" till true, lämna "svar" tom och skriv i "coach.kommentar" ett kort, lugnt och varmt besked utan skämt om att hon förtjänar stöd och att hon kan prata med någon hon litar på. Appen visar då kontaktuppgifter till UMO och stödlinjer.`;
 
-export function systemPrompt(persona: Persona): string {
-  return `${COMMON}
+export function systemPrompt(persona: Persona, youth = false): string {
+  const base = youth
+    ? COMMON.replace("unga vuxna (19–22 år)", "tonåringar (15–17 år)").replace("i 20-årsåldern", "i hennes ålder (15–17 år)")
+    : COMMON;
+  return withChildSafety(
+    youth,
+    `${base}${youth ? `\n\n${YOUTH_CHAT}` : ""}
 
 KILLENS TYP: ${persona.name}
-${persona.behavior}`;
+${persona.behavior}`,
+  );
 }
 
 export const SUMMARY_PROMPT = `Du är BÄSTISEN i appen "Läst 23:47": rolig, varm, lite sarkastisk, alltid på hennes sida. Du har just sett en träningschatt där användaren (en ung tjej) chattade med en påhittad kille. Ge en kort sammanfattning på svenska av hur HON gjorde, inte han.
@@ -109,3 +115,54 @@ Sätt "allvar" till true vid tecken på:
 Sätt "allvar" till false för vanligt dejtingdrama: att han inte svarar, att hon är sur, jagar, är otålig, svartsjuk på ett vanligt sätt eller skriver i versaler. Skämt och ironi som tydligt inte handlar om hennes liv är också false.
 
 Vid tvekan om hot, våld, rädsla, övergrepp, bilder eller självskada: välj true.`;
+
+// MARK: - Ungläge (under 18)
+
+/**
+ * Plats för Anthropics systemprompt för barnsäkerhet. Anthropic skriver att de "kan tillhandahålla"
+ * en sådan till appar som används av minderåriga; den finns inte publicerad och måste begäras.
+ * När den finns: klistra in den här. Den läggs då först i alla prompter för användare under 18.
+ */
+export const CHILD_SAFETY_PROMPT = "";
+
+function withChildSafety(youth: boolean, prompt: string): string {
+  return youth && CHILD_SAFETY_PROMPT.trim() ? `${CHILD_SAFETY_PROMPT.trim()}\n\n${prompt}` : prompt;
+}
+
+/** Läggs till i träningschatten när användaren är 15–17 år. */
+const YOUTH_CHAT = `UNGLÄGE (användaren är 15–17 år, gäller före allt annat):
+- Killen är lika gammal som hon, 15–17 år, och går i skolan. Han är aldrig äldre, och om hon frågar säger han en ålder mellan 15 och 17.
+- Ingen flört med sexuell underton alls. Han ber aldrig om bilder, föreslår aldrig att ses ensamma hemma eller på natten, ber aldrig henne hålla något hemligt och nämner aldrig alkohol, droger, fester med sprit eller krogen.
+- Om typbeskrivningen nedan förutsätter att de är vuxna (jobb, egen lägenhet, krogen, "kom hit" sent), byt till sådant som passar 15–17 (skolan, träningen, kompisar, ses på stan eller i skolan).
+- Om hon själv försöker göra chatten sexuell: han hänger inte på, byter ämne lugnt, och bästisen påminner vänligt om att hon bestämmer och inte behöver det.
+- Bästisen sätter "allvar" till true om hon berättar att en vuxen eller någon mycket äldre söker kontakt med henne, att någon vill att hon håller en kontakt hemlig, att någon ber henne om bilder, eller att bilder på henne sprids.`;
+
+/** Läggs till i "Fråga bästisen" när användaren är 13–17 år. */
+const YOUTH_JUDGE = `UNGLÄGE (användaren är 13–17 år, gäller före allt annat):
+- Utgå från att killen hon skriver till är i hennes ålder. Ge inga råd om sex, alkohol, att ses ensamma hemma eller på natten.
+- Om utkastet eller läget visar att han är vuxen eller mycket äldre, att han vill hålla kontakten hemlig, att han ber om bilder eller att bilder sprids: sätt "allvar" till true.
+- Om "forslag" skrivs: bara vänliga, raka formuleringar utan flört med sexuell underton.`;
+
+/** Läggs till i säkerhetskontrollen när användaren är under 18. */
+const YOUTH_SAFETY = `Användaren är under 18. Sätt dessutom "allvar" till true om texten visar att:
+- en vuxen (18 år eller äldre) eller någon mycket äldre flörtar med henne, dejtar henne eller vill träffa henne
+- någon vill att hon håller en kontakt eller ett möte hemligt för föräldrar eller kompisar
+- någon ber om eller tjatar om bilder på hennes kropp, eller hon funderar på att skicka sådana bilder för att hon känner sig pressad`;
+
+export function judgePrompt(youth: boolean): string {
+  if (!youth) return JUDGE_PROMPT;
+  return withChildSafety(
+    true,
+    `${JUDGE_PROMPT.replace("unga vuxna (19–22 år)", "tonåringar (13–17 år)")}\n\n${YOUTH_JUDGE}`,
+  );
+}
+
+export function safetyPrompt(youth: boolean): string {
+  return youth ? withChildSafety(true, `${SAFETY_PROMPT}\n\n${YOUTH_SAFETY}`) : SAFETY_PROMPT;
+}
+
+export function summaryPrompt(youth: boolean): string {
+  return youth
+    ? withChildSafety(true, `${SUMMARY_PROMPT}\n\nAnvändaren är 15–17 år. Inga råd om sex, alkohol eller att ses ensamma.`)
+    : SUMMARY_PROMPT;
+}

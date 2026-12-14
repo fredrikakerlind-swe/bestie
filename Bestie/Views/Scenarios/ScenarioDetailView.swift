@@ -10,6 +10,12 @@ struct ScenarioDetailView: View {
                     .font(.largeTitle.bold())
                     .fixedSize(horizontal: false, vertical: true)
 
+                if scenario.awaitsExpertReview {
+                    Label("Utkast: texten granskas av en expert innan den släpps i App Store.", systemImage: "checkmark.shield")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(Theme.calmInk)
+                }
+
                 if let serious = scenario.serious {
                     SeriousBox(text: serious.text, link: serious.link)
                 }

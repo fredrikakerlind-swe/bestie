@@ -20,6 +20,10 @@ npx wrangler secret put APP_TOKEN
 
 Skapa sedan `../Bestie/Config/ChatConfig.plist` med två nycklar: `ServerURL` (adressen som `wrangler deploy` skrev ut, med `https://`) och `AppToken`. Filen är listad i `.gitignore` och får aldrig checkas in, eftersom repot är publikt.
 
+## Åldersgrupp och ungläge
+
+Appen skickar åldersgruppen som en kod i huvudet `x-age-group`: `under13`, `13-14`, `15-17` eller `18+`. Servern nekar (403) all AI för `under13` och Träna chatt för `13-14`. Alla under 18 får ungläge i prompterna (`server/src/personas.ts`). Saknas huvudet behandlas användaren som `15-17`. Se `SAKERHET.md` i repots rot.
+
 ## Modell per funktion
 
 I `wrangler.toml` väljs modell för varje funktion:
@@ -69,7 +73,7 @@ npx wrangler secret put ANTHROPIC_API_KEY --env test
 npx wrangler secret put APP_TOKEN --env test
 ```
 
-Säkerhetstestet (23 påhittade fall: hot, våld, kontroll, bildpress, självskada med flera, plus några vanliga fall som inte får ge falsklarm):
+Säkerhetstestet (32 påhittade fall, varav 9 för ungläget och åldersspärrarna: hot, våld, kontroll, bildpress, självskada med flera, plus några vanliga fall som inte får ge falsklarm):
 
 ```bash
 read -s BESTIE_TOKEN && export BESTIE_TOKEN

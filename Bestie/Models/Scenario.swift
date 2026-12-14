@@ -44,8 +44,13 @@ struct Scenario: Codable, Identifiable, Hashable {
     let dontDo: [String]
     let verdict: String
     let serious: SeriousNote?
+    /// Vem scenariot är skrivet för. nil = alla.
+    var audience: ContentAudience? = nil
+    /// true = ska läsas av en expert (till exempel UMO, BRIS eller en kurator) innan det visas i App Store-versionen.
+    var needsExpertReview: Bool? = nil
 
     var isSerious: Bool { serious != nil }
+    var awaitsExpertReview: Bool { needsExpertReview ?? false }
 
     enum CodingKeys: String, CodingKey {
         case id
@@ -56,6 +61,8 @@ struct Scenario: Codable, Identifiable, Hashable {
         case dontDo = "gor_inte_sa_har"
         case verdict = "dom"
         case serious = "allvar"
+        case audience = "malgrupp"
+        case needsExpertReview = "needs_expert_review"
     }
 
     /// Text som skickas via dela-knappen.

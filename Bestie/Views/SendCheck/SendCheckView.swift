@@ -5,6 +5,7 @@ import UIKit
 struct SendCheckView: View {
     @Environment(ContentStore.self) private var content
     @Environment(ContextStore.self) private var memory
+    @Environment(AgeStore.self) private var age: AgeStore?
     @Environment(\.scenePhase) private var scenePhase
     @State private var draft = ""
     @State private var verdict: MessageJudge.Verdict?
@@ -50,8 +51,12 @@ struct SendCheckView: View {
                         VerdictCard(verdict: verdict)
                             .transition(.scale(scale: 0.9).combined(with: .opacity))
 
-                        if config != nil {
+                        if config != nil, age?.group?.allowsAskBestie ?? true {
                             aiSection
+                        }
+
+                        if FeelingBadContent.shouldOffer(for: memory.pattern()) {
+                            FeelingBadOffer()
                         }
                     }
 
@@ -112,7 +117,7 @@ struct SendCheckView: View {
     private var aiSection: some View {
         if let review {
             if review.serious {
-                SeriousBox(text: "\(review.verdict)\n\nÄr du i fara: ring 112. Kvinnofridslinjen 020-50 50 50 och Mind Självmordslinjen 90101 är öppna dygnet runt.")
+                SeriousBox(text: review.verdict, topics: [.emergency, .violence, .suicide, .youth])
             } else {
                 ReviewCard(review: review, heCanReply: memory.context.lastWriter != .him) { suggestion in
                     draft = suggestion
@@ -169,7 +174,7 @@ struct SendCheckView: View {
             defer { isReviewing = false }
             do {
                 let logID = currentLogID
-                let result = try await ChatService(config: config).review(
+                let result = try await ChatService(config: config, ageGroup: age?.group).review(
                     draft: text,
                     context: memory.context,
                     pattern: memory.pattern(excluding: logID)
@@ -256,7 +261,8 @@ struct ReviewCard: View {
                     .font(.caption.weight(.bold))
                     .foregroundStyle(.secondary)
                 Spacer()
-                Image(systemName: "sparkles")
+                Label("Svar från AI", systemImage: "sparkles")
+                    .font(.caption.weight(.semibold))
                     .foregroundStyle(Theme.accent)
             }
             Text(heading.0)
@@ -297,6 +303,14 @@ struct ReviewCard: View {
                 }
                 .padding(.top, 2)
             }
+
+            ReportButton(
+                place: "Fråga bästisen",
+                reply: [review.verdict, review.suggestion].compactMap { $0 }.joined(separator: "\n\nFörslag: "),
+                compact: true
+            )
+            .font(.caption)
+            .frame(maxWidth: .infinity, alignment: .trailing)
         }
         .card(heading.2)
     }
@@ -374,4 +388,5 @@ struct VerdictCard: View {
     SendCheckView()
         .environment(ContentStore())
         .environment(ContextStore())
+        .environment(AgeStore())
 }

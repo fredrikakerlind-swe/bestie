@@ -75,6 +75,13 @@ Varje post har ett `id`, till exempel `"scen-inte-hort-av-sig"`.
 
 Om du utelämnar `lank` används umo.se automatiskt. Skriv även de andra fälten i scenariot sakligt, utan skämt.
 
+Två valfria fält finns för scenarier:
+
+| Fält | Betydelse |
+|---|---|
+| `malgrupp` | Se "Målgrupp" nedan. |
+| `needs_expert_review` | `true` för texter som en expert (till exempel UMO, BRIS eller en kurator) ska läsa innan de släpps. De syns i Xcode och TestFlight med en märkning, men inte i App Store-versionen. Ta bort fältet, eller sätt det till `false`, när texten är granskad. |
+
 ## translations.json
 
 ```json
@@ -167,3 +174,33 @@ Här styr du bara hur killen **presenteras** i appen. Hur han **beter sig** i ch
 
 - Vill du lägga till en ny kille måste du lägga in honom på båda ställena och sedan köra `npx wrangler deploy` i mappen `server`.
 - Vill du bara ändra hur en kille beter sig räcker det att ändra i `personas.ts` och köra `npx wrangler deploy`. Då behöver du inte bygga om appen.
+
+## Målgrupp (`malgrupp`)
+
+Scenarier, översättningar, flaggkort och råd kan ha fältet `malgrupp`:
+
+| Värde | Visas för |
+|---|---|
+| (utelämnat) | Alla |
+| `"vuxna"` | Bara 18 år och äldre. Använd för alkohol, "kom hem till mig sent" och liknande. |
+| `"unga"` | Bara under 18. Använd för till exempel vuxna som söker kontakt med unga. |
+
+```json
+{ "id": "tips-010", "text": "Drick vatten. ...", "malgrupp": "vuxna" }
+```
+
+Fundera vid varje ny text: passar det här en 15-åring? Om inte, sätt `"malgrupp": "vuxna"`.
+
+## feelingbad.json
+
+Innehållet i "Jag mår skit". Ingen humor här.
+
+| Fält | Betydelse |
+|---|---|
+| `rubrik` | Rubriken. |
+| `intro` | Första, lugna stycket. |
+| `gor_nu` | Konkreta saker att göra just nu. |
+| `kom_ihag` | Korta påminnelser. |
+| `akut` | Texten ovanför stödkontakterna. |
+
+Stödkontakterna (telefonnummer och webbadresser) ligger inte i JSON, utan i `Bestie/Services/SupportContacts.swift`, så att de bara finns på ett ställe.

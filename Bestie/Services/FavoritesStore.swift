@@ -30,6 +30,11 @@ final class FavoritesStore {
         save()
     }
 
+    func removeAll() {
+        ids = []
+        defaults.removeObject(forKey: Self.storageKey)
+    }
+
     private func save() {
         let data = try? JSONEncoder().encode(ids.sorted())
         defaults.set(data, forKey: Self.storageKey)

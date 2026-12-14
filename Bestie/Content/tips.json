@@ -38,7 +38,8 @@
     },
     {
       "id": "tips-010",
-      "text": "Drick vatten. Svara inte på sms från ex efter midnatt. I den ordningen."
+      "text": "Drick vatten. Svara inte på sms från ex efter midnatt. I den ordningen.",
+      "malgrupp": "vuxna"
     },
     {
       "id": "tips-011",

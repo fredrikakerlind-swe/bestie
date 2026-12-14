@@ -3,6 +3,8 @@ import SwiftUI
 struct HomeView: View {
     @Environment(ContentStore.self) private var content
     @Environment(FavoritesStore.self) private var favorites
+    @Environment(AgeStore.self) private var age: AgeStore?
+    @State private var showSettings = false
 
     private var favoriteScenarios: [Scenario] { content.scenarios.filter { favorites.contains($0.id) } }
     private var favoriteTranslations: [Translation] { content.translations.filter { favorites.contains($0.id) } }
@@ -28,10 +30,19 @@ struct HomeView: View {
                         DailyTipCard(tip: tip)
                     }
 
+                    if age?.group?.allowsTrainingChat ?? true {
+                        NavigationLink {
+                            PersonaPickerView()
+                        } label: {
+                            TrainChatCard()
+                        }
+                        .buttonStyle(.plain)
+                    }
+
                     NavigationLink {
-                        PersonaPickerView()
+                        FeelingBadView()
                     } label: {
-                        TrainChatCard()
+                        FeelingBadCard()
                     }
                     .buttonStyle(.plain)
 
@@ -42,6 +53,19 @@ struct HomeView: View {
             .background(Theme.background)
             .navigationTitle("Läst 23:47")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showSettings = true
+                    } label: {
+                        Image(systemName: "gearshape")
+                    }
+                    .accessibilityLabel("Inställningar")
+                }
+            }
+            .sheet(isPresented: $showSettings) {
+                SettingsView()
+            }
             .navigationDestination(for: Scenario.self) { ScenarioDetailView(scenario: $0) }
         }
     }
@@ -161,4 +185,6 @@ struct DailyTipCard: View {
     HomeView()
         .environment(ContentStore())
         .environment(FavoritesStore())
+        .environment(AgeStore())
+        .environment(ContextStore())
 }

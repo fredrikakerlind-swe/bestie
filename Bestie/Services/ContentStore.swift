@@ -5,10 +5,28 @@ import Observation
 @Observable
 final class ContentStore {
     private(set) var categories: [ScenarioCategory] = []
-    private(set) var scenarios: [Scenario] = []
-    private(set) var translations: [Translation] = []
-    private(set) var flagCards: [FlagCard] = []
-    private(set) var tips: [Tip] = []
+    private(set) var allScenarios: [Scenario] = []
+    private(set) var allTranslations: [Translation] = []
+    private(set) var allFlagCards: [FlagCard] = []
+    private(set) var allTips: [Tip] = []
+    private(set) var feelingBad = FeelingBadContent.fallback
+
+    /// Åldersgruppen som innehållet filtreras för. Sätts av RootView.
+    var ageGroup: AgeGroup = .adult
+
+    /// Scenarier som väntar på expertgranskning syns i Xcode- och TestFlight-byggen, men inte i App Store.
+    var showsUnreviewedContent = ReleaseChannel.showsUnreviewedContent
+
+    var scenarios: [Scenario] {
+        allScenarios.filter { isVisible($0.audience) && (showsUnreviewedContent || !$0.awaitsExpertReview) }
+    }
+    var translations: [Translation] { allTranslations.filter { isVisible($0.audience) } }
+    var flagCards: [FlagCard] { allFlagCards.filter { isVisible($0.audience) } }
+    var tips: [Tip] { allTips.filter { isVisible($0.audience) } }
+
+    private func isVisible(_ audience: ContentAudience?) -> Bool {
+        audience?.isVisible(for: ageGroup) ?? true
+    }
     private(set) var personas: [ChatPersona] = []
     private(set) var judgeTexts = JudgeTexts(
         rules: .init(accusing: ["Nej."], lateNight: ["Sov på saken."], tooLong: ["Korta ner."], tooManyMarks: ["Lugn."]),
@@ -36,16 +54,16 @@ final class ContentStore {
 
         if let file = attempt(ScenarioFile.self, "scenarios") {
             categories = file.categories
-            scenarios = file.scenarios
+            allScenarios = file.scenarios
         }
         if let file = attempt(TranslationFile.self, "translations") {
-            translations = file.translations
+            allTranslations = file.translations
         }
         if let file = attempt(FlagFile.self, "flags") {
-            flagCards = file.cards
+            allFlagCards = file.cards
         }
         if let file = attempt(TipFile.self, "tips") {
-            tips = file.tips
+            allTips = file.tips
         }
         if let texts = attempt(JudgeTexts.self, "judge") {
             judgeTexts = texts
@@ -53,13 +71,16 @@ final class ContentStore {
         if let file = attempt(PersonaFile.self, "personas") {
             personas = file.personas
         }
+        if let content = attempt(FeelingBadContent.self, "feelingbad") {
+            feelingBad = content
+        }
 
         problems += ContentValidator.validate(
             categories: categories,
-            scenarios: scenarios,
-            translations: translations,
-            flagCards: flagCards,
-            tips: tips,
+            scenarios: allScenarios,
+            translations: allTranslations,
+            flagCards: allFlagCards,
+            tips: allTips,
             judgeTexts: judgeTexts,
             personas: personas
         )
@@ -75,4 +96,16 @@ final class ContentStore {
     func scenario(id: String) -> Scenario? { scenarios.first { $0.id == id } }
     func translation(id: String) -> Translation? { translations.first { $0.id == id } }
     func tip(id: String) -> Tip? { tips.first { $0.id == id } }
+}
+
+/// Var appen körs: Xcode, TestFlight eller App Store.
+enum ReleaseChannel {
+    static var showsUnreviewedContent: Bool {
+        #if DEBUG
+        return true
+        #else
+        // TestFlight-byggen har ett kvitto som heter "sandboxReceipt".
+        return Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
+        #endif
+    }
 }

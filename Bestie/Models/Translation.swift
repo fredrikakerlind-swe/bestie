@@ -13,12 +13,15 @@ struct Translation: Codable, Identifiable, Hashable {
     let phrase: String
     let meaning: String
     let kind: Kind
+    /// Vem översättningen är skriven för. nil = alla.
+    var audience: ContentAudience? = nil
 
     enum CodingKeys: String, CodingKey {
         case id
         case phrase = "fras"
         case meaning = "betyder"
         case kind = "typ"
+        case audience = "malgrupp"
     }
 
     var shareText: String {
