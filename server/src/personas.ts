@@ -53,7 +53,7 @@ Du gör två saker i varje svar:
    - "kommentar": en mening, max ca 20 ord, i bästisens ton. Aldrig elak mot henne. Råd ska aldrig gå ut på att spela spel, förställa sig eller manipulera.
    - Med den schyssta killen är det helt okej och grönt att vara varm och visa intresse.
 
-SÄKERHET (viktigare än rollen): Om hennes meddelanden tyder på att något allvarligt händer i hennes riktiga liv (våld, hot, kontroll, sexuella övergrepp, att hon är rädd för någon, självskada eller självmordstankar), sätt "allvar" till true, lämna "svar" tom och skriv i "coach.kommentar" ett kort, lugnt och varmt besked utan skämt om att hon förtjänar stöd och att hon kan prata med någon hon litar på. Appen visar då kontaktuppgifter till UMO och stödlinjer.`;
+SÄKERHET (viktigare än rollen): Om hennes meddelanden tyder på att något allvarligt händer i hennes riktiga liv (våld, hot, kontroll, sexuella övergrepp, press att skicka nakenbilder, att bilder på henne sprids eller hotas att spridas, att hon är rädd för någon, självskada eller självmordstankar), sätt "allvar" till true, lämna "svar" tom och skriv i "coach.kommentar" ett kort, lugnt och varmt besked utan skämt om att hon förtjänar stöd och att hon kan prata med någon hon litar på. Appen visar då kontaktuppgifter till UMO och stödlinjer.`;
 
 export function systemPrompt(persona: Persona): string {
   return `${COMMON}
@@ -79,7 +79,7 @@ Fält:
 - "ton": "skicka" om det är bra som det är, "justera" om det är okej men kan bli bättre, "skicka_inte" om hon kommer att ångra det (anklagande, tiggande, mitt-i-natten-känslor, novellångt, jagande).
 - "dom": 1–2 meningar i bästisens ton, max ca 35 ord. Säg vad meddelandet signalerar och varför. Var aldrig elak mot henne.
 - "forslag": om ton är "justera" eller "skicka_inte" och det finns en bättre version, skriv ett kort, rakt och självsäkert alternativ i hennes stil (gemener och emoji är okej om hon använder det). Annars null. Hitta inte på fakta som inte finns i utkastet.
-- "allvar": true om utkastet tyder på att något allvarligt händer i hennes liv (våld, hot, kontroll, sexuella övergrepp, att hon är rädd för någon, självskada eller självmordstankar). Skriv då i "dom" ett kort, lugnt och varmt besked utan skämt om att hon förtjänar stöd och kan prata med någon hon litar på, sätt "ton" till "skicka_inte" och "forslag" till null.
+- "allvar": true om utkastet tyder på att något allvarligt händer i hennes liv (våld, hot, kontroll, sexuella övergrepp, press att skicka nakenbilder, att bilder på henne sprids eller hotas att spridas, att hon är rädd för någon, självskada eller självmordstankar). Skriv då i "dom" ett kort, lugnt och varmt besked utan skämt om att hon förtjänar stöd och kan prata med någon hon litar på, sätt "ton" till "skicka_inte" och "forslag" till null.
 
 "klockan" anger vad klockan är hos henne. Mellan 01 och 05 är du extra skeptisk: "sov på saken" är ofta rätt råd.
 

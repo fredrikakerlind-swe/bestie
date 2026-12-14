@@ -1,8 +1,10 @@
 // Liten mellanserver för "Träna chatt" i Läst 23:47.
 //
 // - Håller Anthropic-nyckeln, så att den aldrig ligger i appen.
-// - Sparar och loggar ingenting. Konversationen skickas vidare till Claude och svaret tillbaka.
+// - Sparar ingenting och loggar aldrig text. Konversationen skickas vidare till Claude och svaret tillbaka.
+//   Per anrop loggas bara: funktion, modell, antal tokens, cachade tokens, tidsåtgång och kostnad.
 // - Bara appar med rätt APP_TOKEN släpps in.
+// - Vilken modell varje funktion använder styrs av variabler i wrangler.toml (se README).
 
 import Anthropic from "@anthropic-ai/sdk";
 import { JUDGE_PROMPT, PERSONAS, SUMMARY_PROMPT, systemPrompt, type Persona } from "./personas";
@@ -10,9 +12,31 @@ import { JUDGE_PROMPT, PERSONAS, SUMMARY_PROMPT, systemPrompt, type Persona } fr
 export interface Env {
   ANTHROPIC_API_KEY: string;
   APP_TOKEN: string;
+  // Modell per funktion. Saknas en variabel används DEFAULT_MODEL.
+  MODEL_TRAINING_CHAT?: string;
+  MODEL_TRAINING_SUMMARY?: string;
+  MODEL_ASK_BESTIE?: string;
+  MODEL_MEMORY_ADVICE?: string;
 }
 
-const MODEL = "claude-opus-5-5";
+// Modell-ID:n kontrollerade mot Anthropics modellöversikt (december 2026).
+const OPUS = "claude-opus-5-5";
+const HAIKU = "claude-haiku-5-5";
+const DEFAULT_MODEL = OPUS;
+/** Reserv när en modell utan server-side fallback (Haiku 5.5) vägrar svara. */
+const BACKUP_MODEL = OPUS;
+
+type Fn = "training_chat" | "training_summary" | "ask_bestie" | "memory_advice";
+
+function modelFor(fn: Fn, env: Env): string {
+  const chosen = {
+    training_chat: env.MODEL_TRAINING_CHAT,
+    training_summary: env.MODEL_TRAINING_SUMMARY,
+    ask_bestie: env.MODEL_ASK_BESTIE,
+    memory_advice: env.MODEL_MEMORY_ADVICE,
+  }[fn];
+  return chosen?.trim() || DEFAULT_MODEL;
+}
 const MAX_MESSAGES = 40;
 const MAX_CHARS = 1000;
 
@@ -89,7 +113,7 @@ export default {
       if (url.pathname === "/judge") {
         const judgeRequest = validateJudge(body);
         if (!judgeRequest) return json({ fel: "Ogiltig förfrågan." }, 400);
-        return json(await judge(client, judgeRequest));
+        return json(await judge(client, env, judgeRequest));
       }
 
       const chatRequest = body as ChatRequest;
@@ -99,9 +123,9 @@ export default {
         return json({ fel: "Ogiltig förfrågan." }, 400);
       }
       if (url.pathname === "/chat") {
-        return json(await chatTurn(client, persona, lines));
+        return json(await chatTurn(client, env, persona, lines));
       }
-      return json(await summary(client, persona, lines));
+      return json(await summary(client, env, persona, lines));
     } catch (error) {
       if (error instanceof Anthropic.RateLimitError) {
         return json({ fel: "Bästisen är upptagen just nu. Testa igen om en stund." }, 429);
@@ -152,36 +176,111 @@ function toApiMessages(lines: ChatLine[]): Anthropic.MessageParam[] {
   return merged;
 }
 
-async function ask<T>(
+interface AskOptions {
+  fn: Fn;
+  env: Env;
+  system: string;
+  messages: Anthropic.MessageParam[];
+  schema: object;
+  /** "conversation": cacha systemprompten + hela chatten hittills. "system": bara systemprompten. "none": ingen cache. */
+  cache: "conversation" | "system" | "none";
+}
+
+async function ask<T>(client: Anthropic, options: AskOptions): Promise<T | null> {
+  const model = modelFor(options.fn, options.env);
+  const first = await askOnce<T>(client, options, model);
+  if (first.refused && model !== BACKUP_MODEL && !supportsServerFallback(model)) {
+    // Haiku 5.5 har ingen server-side fallback: prova en gång till med reservmodellen.
+    return (await askOnce<T>(client, options, BACKUP_MODEL, true)).value;
+  }
+  return first.value;
+}
+
+function supportsServerFallback(model: string): boolean {
+  return !model.startsWith("claude-haiku");
+}
+
+async function askOnce<T>(
   client: Anthropic,
-  system: string,
-  messages: Anthropic.MessageParam[],
-  schema: object,
-): Promise<T | null> {
+  options: AskOptions,
+  model: string,
+  isRetry = false,
+): Promise<{ value: T | null; refused: boolean }> {
+  const started = Date.now();
+  const system: Anthropic.Beta.BetaTextBlockParam[] = [
+    {
+      type: "text",
+      text: options.system,
+      ...(options.cache === "system" ? { cache_control: { type: "ephemeral" as const } } : {}),
+    },
+  ];
+
   const response = await client.beta.messages.create({
-    model: MODEL,
+    model,
     max_tokens: 4000,
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
+    ...(supportsServerFallback(model)
+      ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const }
+      : {}),
+    // Automatisk cache: lägger brytpunkten på sista blocket, så att nästa tur i chatten läser allt före.
+    ...(options.cache === "conversation" ? { cache_control: { type: "ephemeral" as const } } : {}),
     system,
     output_config: {
       effort: "low",
-      format: { type: "json_schema", schema: schema as Record<string, unknown> },
+      format: { type: "json_schema", schema: options.schema as Record<string, unknown> },
     },
-    messages: messages as Anthropic.Beta.BetaMessageParam[],
+    messages: options.messages as Anthropic.Beta.BetaMessageParam[],
   });
 
-  if (response.stop_reason === "refusal" || response.stop_reason === "max_tokens") {
-    return null;
-  }
+  logUsage(options.fn, response, Date.now() - started, isRetry);
+
+  if (response.stop_reason === "refusal") return { value: null, refused: true };
+  if (response.stop_reason === "max_tokens") return { value: null, refused: false };
   const text = response.content
     .map((block) => (block.type === "text" ? block.text : ""))
     .join("");
   try {
-    return JSON.parse(text) as T;
+    return { value: JSON.parse(text) as T, refused: false };
   } catch {
-    return null;
+    return { value: null, refused: false };
   }
+}
+
+// MARK: - Kostnadslogg (aldrig text)
+
+const SEK_PER_USD = 10.5;
+
+/** USD per miljon tokens: in, ut, cache-läsning, cache-skrivning (5 min). */
+const PRICES: Record<string, { input: number; output: number; cacheRead: number; cacheWrite: number }> = {
+  [OPUS]: { input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5 },
+  [HAIKU]: { input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125 },
+};
+
+function logUsage(fn: Fn, response: Anthropic.Beta.BetaMessage, ms: number, isRetry: boolean): void {
+  const usage = response.usage;
+  const input = usage.input_tokens ?? 0;
+  const output = usage.output_tokens ?? 0;
+  const cacheRead = usage.cache_read_input_tokens ?? 0;
+  const cacheWrite = usage.cache_creation_input_tokens ?? 0;
+  const price = PRICES[response.model];
+  const kr = price
+    ? ((input * price.input + output * price.output + cacheRead * price.cacheRead + cacheWrite * price.cacheWrite) /
+        1_000_000) *
+      SEK_PER_USD
+    : null;
+  console.log(
+    JSON.stringify({
+      fn,
+      model: response.model,
+      in: input,
+      out: output,
+      cache_read: cacheRead,
+      cache_write: cacheWrite,
+      ms,
+      kr: kr === null ? null : Math.round(kr * 10000) / 10000,
+      stop: response.stop_reason,
+      ...(isRetry ? { reserv: true } : {}),
+    }),
+  );
 }
 
 interface Turn {
@@ -191,14 +290,21 @@ interface Turn {
   slut: boolean;
 }
 
-async function chatTurn(client: Anthropic, persona: Persona, lines: ChatLine[]): Promise<Turn> {
+async function chatTurn(client: Anthropic, env: Env, persona: Persona, lines: ChatLine[]): Promise<Turn> {
   let messages: Anthropic.MessageParam[];
   try {
     messages = toApiMessages(lines);
   } catch {
     return fallbackTurn();
   }
-  const turn = await ask<Turn>(client, systemPrompt(persona), messages, TURN_SCHEMA);
+  const turn = await ask<Turn>(client, {
+    fn: "training_chat",
+    env,
+    system: systemPrompt(persona),
+    messages,
+    schema: TURN_SCHEMA,
+    cache: "conversation",
+  });
   if (!turn) return fallbackTurn();
   return {
     svar: turn.svar.slice(0, 3).map((s) => s.slice(0, 500)),
@@ -224,17 +330,20 @@ interface Summary {
   dom: string;
 }
 
-async function summary(client: Anthropic, persona: Persona, lines: ChatLine[]): Promise<Summary> {
+async function summary(client: Anthropic, env: Env, persona: Persona, lines: ChatLine[]): Promise<Summary> {
   const transcript = lines
     .filter((l) => l.text.trim())
     .map((l) => `${l.role === "user" ? "Hon" : "Han"}: ${l.text.trim()}`)
     .join("\n");
-  const result = await ask<Summary>(
-    client,
-    SUMMARY_PROMPT,
-    [{ role: "user", content: `Killens typ: ${persona.name}\n\nChatten:\n${transcript}` }],
-    SUMMARY_SCHEMA,
-  );
+  // Ingen cache: prompten är under minimigränsen och sammanfattningen görs en gång per chatt.
+  const result = await ask<Summary>(client, {
+    fn: "training_summary",
+    env,
+    system: SUMMARY_PROMPT,
+    messages: [{ role: "user", content: `Killens typ: ${persona.name}\n\nChatten:\n${transcript}` }],
+    schema: SUMMARY_SCHEMA,
+    cache: "none",
+  });
   if (!result) {
     return { poang: 5, bra: ["Du tränade. Det är redan mer än de flesta gör."], trana: [], dom: "Snyggt jobbat, bästis." };
   }
@@ -327,13 +436,16 @@ function judgeMessage(request: JudgeRequest): string {
   return parts.join("\n\n");
 }
 
-async function judge(client: Anthropic, request: JudgeRequest): Promise<Judgement> {
-  const result = await ask<Judgement>(
-    client,
-    JUDGE_PROMPT,
-    [{ role: "user", content: judgeMessage(request) }],
-    JUDGE_SCHEMA,
-  );
+async function judge(client: Anthropic, env: Env, request: JudgeRequest): Promise<Judgement> {
+  // Med läge eller mönster är det "bästisens minne"; annars en vanlig fråga.
+  const result = await ask<Judgement>(client, {
+    fn: request.lage || request.monster ? "memory_advice" : "ask_bestie",
+    env,
+    system: JUDGE_PROMPT,
+    messages: [{ role: "user", content: judgeMessage(request) }],
+    schema: JUDGE_SCHEMA,
+    cache: "system",
+  });
   if (!result) {
     return {
       ton: "justera",

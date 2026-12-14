@@ -3,8 +3,34 @@ main = "src/index.ts"
 compatibility_date = "2026-11-01"
 compatibility_flags = ["nodejs_compat"]
 
-# Inga loggar av meddelanden. Hemligheterna läggs in med:
+# Inga meddelanden loggas någonsin. Workern skriver bara en rad per anrop med
+# funktion, modell, tokens, cache, tid och kostnad. Läs den live med:
+#   npx wrangler tail            (skarpa)
+#   npx wrangler tail --env test (test)
+# Inget sparas i Cloudflare eftersom observability är avstängd.
+#
+# Hemligheterna läggs in med (lägg till --env test för test-Workern):
 #   npx wrangler secret put ANTHROPIC_API_KEY
 #   npx wrangler secret put APP_TOKEN
 [observability]
 enabled = false
+
+# Skarpa Workern: den som testgruppen använder i dag.
+[vars]
+MODEL_TRAINING_CHAT = "claude-opus-5-5"
+MODEL_TRAINING_SUMMARY = "claude-opus-5-5"
+MODEL_ASK_BESTIE = "claude-opus-5-5"
+MODEL_MEMORY_ADVICE = "claude-opus-5-5"
+
+# Test-Workern (bestie-chat-test). Läggs ut med: npx wrangler deploy --env test
+[env.test]
+name = "bestie-chat-test"
+
+[env.test.observability]
+enabled = false
+
+[env.test.vars]
+MODEL_TRAINING_CHAT = "claude-haiku-5-5"
+MODEL_TRAINING_SUMMARY = "claude-haiku-5-5"
+MODEL_ASK_BESTIE = "claude-haiku-5-5"
+MODEL_MEMORY_ADVICE = "claude-haiku-5-5"

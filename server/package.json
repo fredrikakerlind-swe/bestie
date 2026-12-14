@@ -5,7 +5,9 @@
   "scripts": {
     "deploy": "wrangler deploy",
     "dev": "wrangler dev",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "sakerhetstest": "node scripts/sakerhetstest.mjs",
+    "deploy:test": "wrangler deploy --env test"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0"
