@@ -1,0 +1,1047 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test -project Bestie.xcodeproj -scheme Bestie -destination id=EDC6EEC2-B004-4673-96EA-C5EA1FF59B25 -derivedDataPath build -resultBundlePath ci-out/Result.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/bestie/bestie/ci-out/Result.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:EDC6EEC2-B004-4673-96EA-C5EA1FF59B25, OS:26.5, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:EDC6EEC2-B004-4673-96EA-C5EA1FF59B25, OS:26.5, name:iPhone 17 Pro }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'BestieTests' in project 'Bestie'
+        ➜ Explicit dependency on target 'Bestie' in project 'Bestie'
+    Target 'Bestie' in project 'Bestie' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/bestie/bestie/Bestie/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: c1efd5cd0dbc230c373ff885c074c419
+Build description path: /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/XCBuildData/c1efd5cd0dbc230c373ff885c074c419.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/runner/work/bestie/bestie/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/bestie/bestie/Bestie.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/runner/work/bestie/bestie/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/bestie/bestie/build/Build/Products
+    cd /Users/runner/work/bestie/bestie/Bestie.xcodeproj
+    builtin-create-build-directory /Users/runner/work/bestie/bestie/build/Build/Products
+
+CreateBuildDirectory /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex
+    cd /Users/runner/work/bestie/bestie/Bestie.xcodeproj
+    builtin-create-build-directory /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex
+
+CreateBuildDirectory /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/bestie/bestie/Bestie.xcodeproj
+    builtin-create-build-directory /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/bestie/bestie/Bestie.xcodeproj
+    builtin-create-build-directory /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/bestie/bestie/Bestie.xcodeproj
+    builtin-create-build-directory /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie-945acdd0b12e24a14cb2bdeb096a3139-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/bestie/bestie/Bestie.xcodeproj
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie-945acdd0b12e24a14cb2bdeb096a3139-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/bestie/bestie/Bestie.xcodeproj
+    builtin-create-build-directory /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/empty-BestieTests.plist (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/empty-BestieTests.plist
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests_const_extract_protocols.json (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests.SwiftConstValuesFileList (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests.SwiftFileList (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests.LinkFileList (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests-OutputFileMap.json (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests.hmap (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests.hmap
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests.DependencyStaticMetadataFileList (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests.DependencyMetadataFileList (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests-project-headers.hmap (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests-own-target-headers.hmap (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests-generated-files.hmap (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests-all-target-headers.hmap (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests-all-non-framework-target-headers.hmap (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/empty-Bestie.plist (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/empty-Bestie.plist
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie_const_extract_protocols.json (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie.SwiftFileList (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie.SwiftConstValuesFileList (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie.LinkFileList (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie-OutputFileMap.json (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/DerivedSources/Entitlements-Simulated.plist (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/DerivedSources/Entitlements-Simulated.plist
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie.hmap (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie.hmap
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie.DependencyStaticMetadataFileList (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie.DependencyMetadataFileList (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-project-headers.hmap (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-own-target-headers.hmap (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-generated-files.hmap (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-all-target-headers.hmap (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-all-non-framework-target-headers.hmap (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-DebugDylibPath-normal-arm64.txt (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-DebugDylibInstallName-normal-arm64.txt (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    write-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-DebugDylibInstallName-normal-arm64.txt
+
+MkDir /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    /bin/mkdir -p /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest
+
+MkDir /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    /bin/mkdir -p /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns
+
+MkDir /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Frameworks (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    /bin/mkdir -p /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Frameworks
+
+MkDir /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    /bin/mkdir -p /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app
+
+ProcessProductPackaging "" /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie.app-Simulated.xcent (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "FAKETEAMID.se.bestie.last2347";
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie.app-Simulated.xcent
+
+ProcessProductPackagingDER /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie.app-Simulated.xcent /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie.app-Simulated.xcent.der (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    /usr/bin/derq query -f xml -i /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie.app-Simulated.xcent -o /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie.app-Simulated.xcent.der --raw
+
+MkDir /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/assetcatalog_output/thinned (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    /bin/mkdir -p /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/assetcatalog_output/thinned
+
+MkDir /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/assetcatalog_output/unthinned (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    /bin/mkdir -p /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/assetcatalog_output/unthinned
+
+Ld /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/__preview.dylib normal (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator -install_name @rpath/Bestie.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie_dependency_info.dat -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie.app-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/__preview.dylib
+
+GenerateAssetSymbols /Users/runner/work/bestie/bestie/Bestie/Assets.xcassets (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/bestie/bestie/Bestie/Assets.xcassets --compile /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/assetcatalog_generated_info.plist --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region sv --target-device iphone --minimum-deployment-target 17.0 --platform iphonesimulator --bundle-identifier se.bestie.last2347 --generate-swift-asset-symbols /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CpResource /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/translations.json /Users/runner/work/bestie/bestie/Bestie/Content/translations.json (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/bestie/bestie/Bestie/Content/translations.json /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app
+
+CpResource /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/tips.json /Users/runner/work/bestie/bestie/Bestie/Content/tips.json (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/bestie/bestie/Bestie/Content/tips.json /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app
+
+CpResource /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/scenarios.json /Users/runner/work/bestie/bestie/Bestie/Content/scenarios.json (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/bestie/bestie/Bestie/Content/scenarios.json /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app
+
+CpResource /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/personas.json /Users/runner/work/bestie/bestie/Bestie/Content/personas.json (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/bestie/bestie/Bestie/Content/personas.json /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app
+
+CpResource /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/judge.json /Users/runner/work/bestie/bestie/Bestie/Content/judge.json (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/bestie/bestie/Bestie/Content/judge.json /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app
+
+CpResource /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/flags.json /Users/runner/work/bestie/bestie/Bestie/Content/flags.json (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/bestie/bestie/Bestie/Content/flags.json /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app
+
+CpResource /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/feelingbad.json /Users/runner/work/bestie/bestie/Bestie/Content/feelingbad.json (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/bestie/bestie/Bestie/Content/feelingbad.json /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app
+
+Copy /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Frameworks
+
+Copy /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Frameworks/libXCTestBundleInject.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Frameworks
+
+Copy /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Frameworks/XCUnit.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Frameworks
+
+Copy /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Frameworks
+
+Copy /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Frameworks
+
+Copy /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Frameworks
+
+Copy /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Frameworks/XCTest.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Frameworks
+
+Copy /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Frameworks
+
+Copy /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Frameworks/Testing.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Frameworks
+
+CompileAssetCatalogVariant thinned /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app /Users/runner/work/bestie/bestie/Bestie/Assets.xcassets (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/bestie/bestie/Bestie/Assets.xcassets --compile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --filter-for-thinning-device-configuration iPhone18,1 --filter-for-device-os-version 26.5 --development-region sv --target-device iphone --minimum-deployment-target 17.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver Bestie normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Bestie -Onone @/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/bestie/bestie/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/bestie/bestie/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64 -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/bestie/bestie/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/bestie/bestie/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/bestie/bestie/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-generated-files.hmap -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-own-target-headers.hmap -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-project-headers.hmap -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie-Swift.h -working-directory /Users/runner/work/bestie/bestie -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/_AvailabilityInternal-DZX2RBW1GLCCX048962SSZ3SO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/SwiftShims-7YQNAB6V7V3KGSD02V0998J7X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/_SwiftConcurrencyShims-3176TGJBANAZBL2KUQ8SC7FNT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/ptrauth-8ZQR27BOZ08HFR12S40696NVX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/_Builtin_float-4D7WDPSXNPQMZC1T8T5MT8HK9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/_Builtin_stddef-DWMIK9ETYT5VMFWJ4PHFUMXV6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/_Builtin_stdbool-22PV8WXNB5N1MC1TOWFPRQL2K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/_Builtin_stdarg-8MKMVGRSUPDZNVIEVNLWH9NZG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/DeveloperToolsSupport-D4C0674J8OGFO83ONHEXL91H2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/ptrcheck-9P7BX8FNVH1R68B1C6FX9CTBT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/_DarwinFoundation1-90XIL09KDSDXZAV485EVN1H7H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/_DarwinFoundation2-7BMLCDP44MSA8WEK7HV66QV0N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/_Builtin_limits-AFHND10GFECQ0BB3VD4IGLYAZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/_Builtin_tgmath-EG61N8P8W7CUAP66IJAHUQAWB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/_Builtin_stdint-11NFRNGF24W91TMYDYD5CY8TV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/sys_types-9RAH2GO3F1DLM1XH7IYGWK42W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/_Builtin_intrinsics-8NQFDT2A9EZJSI66QIKG5UCH6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/_DarwinFoundation3-BO5C5QS7G046B5NCS046SBOL9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/_Builtin_stdatomic-7H4VWG69G0QI7YDO6MTFWLVH1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/_Builtin_inttypes-30Q6H0H9630L8P0G8ARE49Z7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/Darwin-DUXTVPHRS5DVOC0R5RS3N40AD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/simd-3DHQY89J8E0TK63XLRNH6EOSY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/MachO-1LS4M910SUSEVJ74RPBA5X7C7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/ObjectiveC-3OQH4Z52ECSKCTU0RDNE80TS1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/os_object-5VB18GNRFQVKGOJMOGLOI2E2B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/os_workgroup-634QXAO8ZB0GLGV3VDEPC9SLD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/Dispatch-C1M1YIYYGUQEFVBMA6I2Q75EF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/Spatial-9AI18PLE045XXMYCLBL5HI14J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/XPC-6CR0952LIYPHDLN6KSHI31NRU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/CoreFoundation-R52KOJK2HXZJVOV36B2ETXU3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/os-OBS4FNGJP7MMNTWP5YPJ8DPD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/CoreGraphics-3HNTLNCZGCLO3K6B5D9G948WB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/Security-EQNPUQBXH0VCP4W3QK5IX2MNM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/CFNetwork-CGL05KZAND5T8VXJB9H4H9HGQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/Foundation-5YIFUFDNYTQJIURIT2K775I8C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/ImageIO-JWIO7BZ4XXKC0491F2DKTAN6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/CoreText-6UOGGAB0K58I245LHNHZQ9F7B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/CoreData-EW2HO7YI2YKCNGH5QH7FPW3QE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/UserNotifications-62HAOLK0H9CBCNCR4HIN1VI3W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/FileProvider-2PCU2UGU54RDM2LXL9YU3UY78.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/UIUtilities-AKPLC5L0NWN58BKA9P7H1M5TG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/DataDetection-93G4G3RC3CQ78ZAA6J0VM96FP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/OpenGLES-8ZX3ZA9YNOGLS9WU0QUDF8XHH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/Symbols-GEIQO7PNINK6ERXF6WEC7TZF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/IOSurface-6VC0A4HCU8SPDVDBRRWHCR85X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/CoreTransferable-55MD79CSI457NXULOFJOQFH9S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/UniformTypeIdentifiers-AIIEY6IU3VDLN0WTIQ5VCURPT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/Accessibility-DTJ8CRUT71BTJ18JGZRTJLGTE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/OSLog-5H37XJIDAVXVV5EW9C79TA2OH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/Metal-22GOCNVU9GO48J1T3JS5JIQ1L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/CoreVideo-5VC0GF9OHEMC7QIE7DJN7FF7T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/CoreImage-C6NKVXBCZXUFYTA1DEO2VGI5N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/QuartzCore-23GTAAPJXQ7L2QK59ZNE4V5VJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/SwiftUICore-64UNCEK29MXTEBKGK9M9L3PT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/UIKit-3A3AT2F4KFLM64P5A5C538DI2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/SwiftUI-D74RKEXMP62467XM5JSNOMRC7.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Bestie (in target 'Bestie' from project 'Bestie')
+
+EmitSwiftModule normal arm64 (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 Compiling\ BestieApp.swift,\ RootView.swift,\ AgeGroup.swift,\ ChatModels.swift,\ DatingContext.swift,\ FeelingBad.swift,\ FlagCard.swift,\ JudgeTexts.swift,\ Scenario.swift /Users/runner/work/bestie/bestie/Bestie/App/BestieApp.swift /Users/runner/work/bestie/bestie/Bestie/App/RootView.swift /Users/runner/work/bestie/bestie/Bestie/Models/AgeGroup.swift /Users/runner/work/bestie/bestie/Bestie/Models/ChatModels.swift /Users/runner/work/bestie/bestie/Bestie/Models/DatingContext.swift /Users/runner/work/bestie/bestie/Bestie/Models/FeelingBad.swift /Users/runner/work/bestie/bestie/Bestie/Models/FlagCard.swift /Users/runner/work/bestie/bestie/Bestie/Models/JudgeTexts.swift /Users/runner/work/bestie/bestie/Bestie/Models/Scenario.swift (in target 'Bestie' from project 'Bestie')
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/App/BestieApp.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/App/RootView.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Models/AgeGroup.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Models/ChatModels.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Models/DatingContext.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Models/FeelingBad.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Models/FlagCard.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Models/JudgeTexts.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Models/Scenario.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 Compiling\ Tip.swift,\ Translation.swift,\ AgeStore.swift,\ ChatConfig.swift,\ ChatService.swift,\ ChatSession.swift,\ ContentLoader.swift,\ ContentStore.swift,\ ContentValidator.swift /Users/runner/work/bestie/bestie/Bestie/Models/Tip.swift /Users/runner/work/bestie/bestie/Bestie/Models/Translation.swift /Users/runner/work/bestie/bestie/Bestie/Services/AgeStore.swift /Users/runner/work/bestie/bestie/Bestie/Services/ChatConfig.swift /Users/runner/work/bestie/bestie/Bestie/Services/ChatService.swift /Users/runner/work/bestie/bestie/Bestie/Services/ChatSession.swift /Users/runner/work/bestie/bestie/Bestie/Services/ContentLoader.swift /Users/runner/work/bestie/bestie/Bestie/Services/ContentStore.swift /Users/runner/work/bestie/bestie/Bestie/Services/ContentValidator.swift (in target 'Bestie' from project 'Bestie')
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Models/Tip.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Models/Translation.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Services/AgeStore.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Services/ChatConfig.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Services/ChatService.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Services/ChatSession.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Services/ContentLoader.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Services/ContentStore.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Services/ContentValidator.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 Compiling\ PersonaPickerView.swift,\ FeelingBadView.swift,\ FlagsView.swift,\ HomeView.swift,\ AgeGateView.swift,\ AppleAgeRangeButton.swift,\ ScenarioDetailView.swift,\ ScenariosView.swift,\ ContextViews.swift /Users/runner/work/bestie/bestie/Bestie/Views/Chat/PersonaPickerView.swift /Users/runner/work/bestie/bestie/Bestie/Views/FeelingBad/FeelingBadView.swift /Users/runner/work/bestie/bestie/Bestie/Views/Flags/FlagsView.swift /Users/runner/work/bestie/bestie/Bestie/Views/Home/HomeView.swift /Users/runner/work/bestie/bestie/Bestie/Views/Onboarding/AgeGateView.swift /Users/runner/work/bestie/bestie/Bestie/Views/Onboarding/AppleAgeRangeButton.swift /Users/runner/work/bestie/bestie/Bestie/Views/Scenarios/ScenarioDetailView.swift /Users/runner/work/bestie/bestie/Bestie/Views/Scenarios/ScenariosView.swift /Users/runner/work/bestie/bestie/Bestie/Views/SendCheck/ContextViews.swift (in target 'Bestie' from project 'Bestie')
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Views/Chat/PersonaPickerView.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Views/FeelingBad/FeelingBadView.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Views/Flags/FlagsView.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Views/Home/HomeView.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Views/Onboarding/AgeGateView.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Views/Onboarding/AppleAgeRangeButton.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Views/Scenarios/ScenarioDetailView.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Views/Scenarios/ScenariosView.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Views/SendCheck/ContextViews.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 Compiling\ ContextStore.swift,\ DailyPicker.swift,\ FavoritesStore.swift,\ FlagGame.swift,\ MessageJudge.swift,\ SupportContacts.swift,\ Theme.swift,\ ChatSummaryView.swift,\ ChatView.swift /Users/runner/work/bestie/bestie/Bestie/Services/ContextStore.swift /Users/runner/work/bestie/bestie/Bestie/Services/DailyPicker.swift /Users/runner/work/bestie/bestie/Bestie/Services/FavoritesStore.swift /Users/runner/work/bestie/bestie/Bestie/Services/FlagGame.swift /Users/runner/work/bestie/bestie/Bestie/Services/MessageJudge.swift /Users/runner/work/bestie/bestie/Bestie/Services/SupportContacts.swift /Users/runner/work/bestie/bestie/Bestie/Theme/Theme.swift /Users/runner/work/bestie/bestie/Bestie/Views/Chat/ChatSummaryView.swift /Users/runner/work/bestie/bestie/Bestie/Views/Chat/ChatView.swift (in target 'Bestie' from project 'Bestie')
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Services/ContextStore.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Services/DailyPicker.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Services/FavoritesStore.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Services/FlagGame.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Services/MessageJudge.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Services/SupportContacts.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Theme/Theme.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Views/Chat/ChatSummaryView.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Views/Chat/ChatView.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+LinkAssetCatalog /Users/runner/work/bestie/bestie/Bestie/Assets.xcassets (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-linkAssetCatalog --thinned /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app --plist-output /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/AppIcon60x60@2x.png (in target 'Bestie' from project 'Bestie')
+note: Emplaced /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Assets.car (in target 'Bestie' from project 'Bestie')
+note: Emplaced /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/AppIcon76x76@2x~ipad.png (in target 'Bestie' from project 'Bestie')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Bestie (in target 'Bestie' from project 'Bestie')
+
+SwiftDriver\ Compilation\ Requirements Bestie normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Bestie -Onone @/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/bestie/bestie/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/bestie/bestie/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64 -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/bestie/bestie/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/bestie/bestie/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/bestie/bestie/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-generated-files.hmap -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-own-target-headers.hmap -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-project-headers.hmap -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie-Swift.h -working-directory /Users/runner/work/bestie/bestie -experimental-emit-module-separately -disable-cmo
+
+ProcessInfoPlistFile /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Info.plist /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/empty-Bestie.plist (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-infoPlistUtility /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/empty-Bestie.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/assetcatalog_generated_info.plist -o /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Info.plist
+
+SwiftMergeGeneratedHeaders /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/DerivedSources/Bestie-Swift.h /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie-Swift.h (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie-Swift.h -o /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/DerivedSources/Bestie-Swift.h
+
+Copy /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie.swiftmodule (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie.swiftmodule /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie.swiftdoc (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie.swiftdoc /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie.abi.json (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie.abi.json /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie.swiftsourceinfo (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie.swiftsourceinfo /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftCompile normal arm64 Compiling\ SendCheckView.swift,\ SettingsView.swift,\ ContentProblemsBanner.swift,\ FavoriteButton.swift,\ ReportButton.swift,\ SeriousBox.swift,\ SupportContactsView.swift,\ TranslatorView.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/bestie/bestie/Bestie/Views/SendCheck/SendCheckView.swift /Users/runner/work/bestie/bestie/Bestie/Views/Settings/SettingsView.swift /Users/runner/work/bestie/bestie/Bestie/Views/Shared/ContentProblemsBanner.swift /Users/runner/work/bestie/bestie/Bestie/Views/Shared/FavoriteButton.swift /Users/runner/work/bestie/bestie/Bestie/Views/Shared/ReportButton.swift /Users/runner/work/bestie/bestie/Bestie/Views/Shared/SeriousBox.swift /Users/runner/work/bestie/bestie/Bestie/Views/Shared/SupportContactsView.swift /Users/runner/work/bestie/bestie/Bestie/Views/Translator/TranslatorView.swift /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Bestie' from project 'Bestie')
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Views/SendCheck/SendCheckView.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Views/Settings/SettingsView.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Views/Shared/ContentProblemsBanner.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Views/Shared/FavoriteButton.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Views/Shared/ReportButton.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Views/Shared/SeriousBox.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Views/Shared/SupportContactsView.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/Bestie/Views/Translator/TranslatorView.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling Tip.swift, Translation.swift, AgeStore.swift, ChatConfig.swift, ChatService.swift, ChatSession.swift, ContentLoader.swift, ContentStore.swift, ContentValidator.swift (in target 'Bestie' from project 'Bestie')
+
+SwiftDriver BestieTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name BestieTests -Onone @/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/bestie/bestie/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/bestie/bestie/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/bestie/bestie/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/bestie/bestie/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/bestie/bestie/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests-generated-files.hmap -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests-own-target-headers.hmap -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests-project-headers.hmap -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests-Swift.h -working-directory /Users/runner/work/bestie/bestie -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-BMY1KF29FCWJEL8Q2WLLCQ0BX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-F4DCIYM0QNDM1I5A211DNVVBM.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-2WWCLNSV8M44D.swiftmodule
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-H58EG9A90GY4.swiftmodule
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ BestieTests (in target 'BestieTests' from project 'Bestie')
+
+EmitSwiftModule normal arm64 (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 Compiling\ MessageJudgeTests.swift /Users/runner/work/bestie/bestie/BestieTests/MessageJudgeTests.swift (in target 'BestieTests' from project 'Bestie')
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/BestieTests/MessageJudgeTests.swift (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for BestieTests (in target 'BestieTests' from project 'Bestie')
+
+SwiftDriver\ Compilation\ Requirements BestieTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name BestieTests -Onone @/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/bestie/bestie/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/bestie/bestie/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/bestie/bestie/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/bestie/bestie/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/bestie/bestie/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests-generated-files.hmap -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests-own-target-headers.hmap -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests-project-headers.hmap -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests-Swift.h -working-directory /Users/runner/work/bestie/bestie -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling SendCheckView.swift, SettingsView.swift, ContentProblemsBanner.swift, FavoriteButton.swift, ReportButton.swift, SeriousBox.swift, SupportContactsView.swift, TranslatorView.swift, GeneratedAssetSymbols.swift (in target 'Bestie' from project 'Bestie')
+
+SwiftCompile normal arm64 Compiling\ ContentTests.swift /Users/runner/work/bestie/bestie/BestieTests/ContentTests.swift (in target 'BestieTests' from project 'Bestie')
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/BestieTests/ContentTests.swift (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftMergeGeneratedHeaders /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/DerivedSources/BestieTests-Swift.h /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests-Swift.h (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests-Swift.h -o /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/DerivedSources/BestieTests-Swift.h
+
+SwiftDriverJobDiscovery normal arm64 Compiling ContextStore.swift, DailyPicker.swift, FavoritesStore.swift, FlagGame.swift, MessageJudge.swift, SupportContacts.swift, Theme.swift, ChatSummaryView.swift, ChatView.swift (in target 'Bestie' from project 'Bestie')
+
+Copy /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/BestieTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests.swiftmodule (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests.swiftmodule /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/BestieTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/BestieTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests.swiftdoc (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests.swiftdoc /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/BestieTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/BestieTests.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests.abi.json (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests.abi.json /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/BestieTests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/BestieTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests.swiftsourceinfo (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests.swiftsourceinfo /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/BestieTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling BestieApp.swift, RootView.swift, AgeGroup.swift, ChatModels.swift, DatingContext.swift, FeelingBad.swift, FlagCard.swift, JudgeTexts.swift, Scenario.swift (in target 'Bestie' from project 'Bestie')
+
+SwiftCompile normal arm64 Compiling\ ContextStoreTests.swift /Users/runner/work/bestie/bestie/BestieTests/ContextStoreTests.swift (in target 'BestieTests' from project 'Bestie')
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/BestieTests/ContextStoreTests.swift (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 Compiling\ AgeGroupTests.swift,\ ChatTests.swift /Users/runner/work/bestie/bestie/BestieTests/AgeGroupTests.swift /Users/runner/work/bestie/bestie/BestieTests/ChatTests.swift (in target 'BestieTests' from project 'Bestie')
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/BestieTests/AgeGroupTests.swift (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/BestieTests/ChatTests.swift (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling PersonaPickerView.swift, FeelingBadView.swift, FlagsView.swift, HomeView.swift, AgeGateView.swift, AppleAgeRangeButton.swift, ScenarioDetailView.swift, ScenariosView.swift, ContextViews.swift (in target 'Bestie' from project 'Bestie')
+
+SwiftCompile normal arm64 Compiling\ FlagGameTests.swift /Users/runner/work/bestie/bestie/BestieTests/FlagGameTests.swift (in target 'BestieTests' from project 'Bestie')
+
+SwiftCompile normal arm64 /Users/runner/work/bestie/bestie/BestieTests/FlagGameTests.swift (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+
+SwiftDriver\ Compilation Bestie normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Bestie -Onone @/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/bestie/bestie/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/bestie/bestie/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64 -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/bestie/bestie/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/bestie/bestie/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/bestie/bestie/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-generated-files.hmap -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-own-target-headers.hmap -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-project-headers.hmap -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie-Swift.h -working-directory /Users/runner/work/bestie/bestie -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling MessageJudgeTests.swift (in target 'BestieTests' from project 'Bestie')
+
+Ld /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Bestie.debug.dylib normal (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie.LinkFileList -install_name @rpath/Bestie.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie.swiftmodule @/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Bestie.debug.dylib
+
+SwiftDriverJobDiscovery normal arm64 Compiling ContentTests.swift (in target 'BestieTests' from project 'Bestie')
+
+SwiftDriverJobDiscovery normal arm64 Compiling ContextStoreTests.swift (in target 'BestieTests' from project 'Bestie')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FlagGameTests.swift (in target 'BestieTests' from project 'Bestie')
+
+ConstructStubExecutorLinkFileList /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-ExecutorLinkFileList-normal-arm64.txt (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    construct-stub-executor-link-file-list /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Bestie.debug.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Bestie' from project 'Bestie')
+
+Ld /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Bestie normal (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie-ExecutorLinkFileList-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie.app-Simulated.xcent.der /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Bestie.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Bestie
+
+ExtractAppIntentsMetadata (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.PZW9y7/Metal.xctoolchain --module-name Bestie --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier se.bestie.last2347 --output /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Bestie --dependency-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie_dependency_info.dat --stringsdata-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie.SwiftFileList --metadata-file-list /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Objects-normal/arm64/Bestie.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-14 12:00:43.622 appintentsmetadataprocessor[1994:14927] Starting appintentsmetadataprocessor export
+2026-12-14 12:00:43.632 appintentsmetadataprocessor[1994:14927] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Bestie.debug.dylib --scan-folder /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Frameworks --scan-folder /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns --scan-folder /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/SystemExtensions --scan-folder /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.PZW9y7/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+AppIntentsSSUTraining (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Info.plist --temp-dir-path /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/ssu --bundle-id se.bestie.last2347 --product-path /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app --extracted-metadata-path /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Metadata.appintents --metadata-file-list /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/Bestie.build/Bestie.DependencyMetadataFileList --source-file /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Info.plist --archive-ssu-assets
+2026-12-14 12:00:43.669 appintentsnltrainingprocessor[1995:14930] Parsing options for appintentsnltrainingprocessor
+2026-12-14 12:00:43.670 appintentsnltrainingprocessor[1995:14930] Starting AppIntents SSU YAML Generation
+2026-12-14 12:00:43.674 appintentsnltrainingprocessor[1995:14930] No AppShortcuts found - Skipping.
+
+SwiftDriverJobDiscovery normal arm64 Compiling AgeGroupTests.swift, ChatTests.swift (in target 'BestieTests' from project 'Bestie')
+
+SwiftDriver\ Compilation BestieTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name BestieTests -Onone @/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/bestie/bestie/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/bestie/bestie/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/bestie/bestie/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/bestie/bestie/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/bestie/bestie/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/bestie/bestie/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests-generated-files.hmap -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests-own-target-headers.hmap -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests-project-headers.hmap -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests-Swift.h -working-directory /Users/runner/work/bestie/bestie -experimental-emit-module-separately -disable-cmo
+
+ProcessInfoPlistFile /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest/Info.plist /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/empty-BestieTests.plist (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-infoPlistUtility /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/empty-BestieTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest/Info.plist
+
+Ld /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest/BestieTests normal (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -bundle -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -bundle_loader /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Bestie -Xlinker -object_path_lto -Xlinker /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests.swiftmodule @/Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests-linker-args.resp -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Bestie.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest/BestieTests
+
+ExtractAppIntentsMetadata (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.PZW9y7/Metal.xctoolchain --module-name BestieTests --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier se.bestie.last2347.tests --output /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest/BestieTests --dependency-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests_dependency_info.dat --stringsdata-file /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests.SwiftFileList --metadata-file-list /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/Objects-normal/arm64/BestieTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-14 12:00:43.983 appintentsmetadataprocessor[1998:14958] Starting appintentsmetadataprocessor export
+2026-12-14 12:00:43.985 appintentsmetadataprocessor[1998:14958] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest/BestieTests --scan-folder /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest/Frameworks --scan-folder /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest/PlugIns --scan-folder /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest/SystemExtensions --scan-folder /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.PZW9y7/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+AppIntentsSSUTraining (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest/Info.plist --temp-dir-path /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/ssu --bundle-id se.bestie.last2347.tests --product-path /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest --extracted-metadata-path /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/bestie/bestie/build/Build/Intermediates.noindex/Bestie.build/Debug-iphonesimulator/BestieTests.build/BestieTests.DependencyMetadataFileList --source-file /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest/Info.plist --archive-ssu-assets
+2026-12-14 12:00:44.009 appintentsnltrainingprocessor[1999:14959] Parsing options for appintentsnltrainingprocessor
+2026-12-14 12:00:44.010 appintentsnltrainingprocessor[1999:14959] Starting AppIntents SSU YAML Generation
+2026-12-14 12:00:44.010 appintentsnltrainingprocessor[1999:14959] No AppShortcuts found - Skipping.
+
+CodeSign /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest
+
+RegisterExecutionPolicyException /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-RegisterExecutionPolicyException /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest
+
+Touch /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest (in target 'BestieTests' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    /usr/bin/touch -c /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/PlugIns/BestieTests.xctest
+
+CodeSign /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Bestie.debug.dylib (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/Bestie.debug.dylib
+
+CodeSign /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/__preview.dylib (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app/__preview.dylib
+
+CodeSign /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app
+
+RegisterExecutionPolicyException /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-RegisterExecutionPolicyException /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app
+
+Validate /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    builtin-validationUtility /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app (in target 'Bestie' from project 'Bestie')
+    cd /Users/runner/work/bestie/bestie
+    /usr/bin/touch -c /Users/runner/work/bestie/bestie/build/Build/Products/Debug-iphonesimulator/Bestie.app
+
+Test Suite 'All tests' started at 2026-12-14 12:02:03.454.
+Test Suite 'BestieTests.xctest' started at 2026-12-14 12:02:03.456.
+Test Suite 'AgeGroupTests' started at 2026-12-14 12:02:03.456.
+Test Case '-[BestieTests.AgeGroupTests testAgeHeaderIsSentAsCode]' started.
+Test Case '-[BestieTests.AgeGroupTests testAgeHeaderIsSentAsCode]' passed (0.008 seconds).
+Test Case '-[BestieTests.AgeGroupTests testAgeStoreSavesOnlyTheGroup]' started.
+Test Case '-[BestieTests.AgeGroupTests testAgeStoreSavesOnlyTheGroup]' passed (0.005 seconds).
+Test Case '-[BestieTests.AgeGroupTests testAppleAgeRange]' started.
+Test Case '-[BestieTests.AgeGroupTests testAppleAgeRange]' passed (0.001 seconds).
+Test Case '-[BestieTests.AgeGroupTests testBirthYearUsesYoungestPossibleAge]' started.
+Test Case '-[BestieTests.AgeGroupTests testBirthYearUsesYoungestPossibleAge]' passed (0.001 seconds).
+Test Case '-[BestieTests.AgeGroupTests testBrisIsFirstForMinorsAndHiddenForAdults]' started.
+Test Case '-[BestieTests.AgeGroupTests testBrisIsFirstForMinorsAndHiddenForAdults]' passed (0.002 seconds).
+Test Case '-[BestieTests.AgeGroupTests testCodesMatchServer]' started.
+Test Case '-[BestieTests.AgeGroupTests testCodesMatchServer]' passed (0.001 seconds).
+Test Case '-[BestieTests.AgeGroupTests testContentIsFilteredByAge]' started.
+Test Case '-[BestieTests.AgeGroupTests testContentIsFilteredByAge]' passed (0.006 seconds).
+Test Case '-[BestieTests.AgeGroupTests testFeelingBadContentLoads]' started.
+Test Case '-[BestieTests.AgeGroupTests testFeelingBadContentLoads]' passed (0.002 seconds).
+Test Case '-[BestieTests.AgeGroupTests testFeelingBadIsOfferedForHeavyPatterns]' started.
+Test Case '-[BestieTests.AgeGroupTests testFeelingBadIsOfferedForHeavyPatterns]' passed (0.001 seconds).
+Test Case '-[BestieTests.AgeGroupTests testPermissions]' started.
+Test Case '-[BestieTests.AgeGroupTests testPermissions]' passed (0.001 seconds).
+Test Case '-[BestieTests.AgeGroupTests testReportContainsOnlyTheAIReply]' started.
+Test Case '-[BestieTests.AgeGroupTests testReportContainsOnlyTheAIReply]' passed (0.002 seconds).
+Test Case '-[BestieTests.AgeGroupTests testUnreviewedScenariosCanBeHidden]' started.
+Test Case '-[BestieTests.AgeGroupTests testUnreviewedScenariosCanBeHidden]' passed (0.002 seconds).
+Test Suite 'AgeGroupTests' passed at 2026-12-14 12:02:04.179.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.032 (0.723) seconds
+Test Suite 'ChatServiceTests' started at 2026-12-14 12:02:04.179.
+Test Case '-[BestieTests.ChatServiceTests testBundledPersonasMatchServer]' started.
+Test Case '-[BestieTests.ChatServiceTests testBundledPersonasMatchServer]' passed (0.535 seconds).
+Test Case '-[BestieTests.ChatServiceTests testConfigParsing]' started.
+Test Case '-[BestieTests.ChatServiceTests testConfigParsing]' passed (0.001 seconds).
+Test Case '-[BestieTests.ChatServiceTests testConfigRejectsPlaceholdersAndHttp]' started.
+Test Case '-[BestieTests.ChatServiceTests testConfigRejectsPlaceholdersAndHttp]' passed (0.004 seconds).
+Test Case '-[BestieTests.ChatServiceTests testDecodesDraftReview]' started.
+Test Case '-[BestieTests.ChatServiceTests testDecodesDraftReview]' passed (0.003 seconds).
+Test Case '-[BestieTests.ChatServiceTests testDecodesServerResponses]' started.
+Test Case '-[BestieTests.ChatServiceTests testDecodesServerResponses]' passed (0.009 seconds).
+Test Case '-[BestieTests.ChatServiceTests testJudgePayloadHasClockAndTrimmedDraft]' started.
+Test Case '-[BestieTests.ChatServiceTests testJudgePayloadHasClockAndTrimmedDraft]' passed (0.002 seconds).
+Test Case '-[BestieTests.ChatServiceTests testJudgePayloadIsCappedAtServerLimit]' started.
+Test Case '-[BestieTests.ChatServiceTests testJudgePayloadIsCappedAtServerLimit]' passed (0.001 seconds).
+Test Case '-[BestieTests.ChatServiceTests testJudgeRequestGoesToJudgePath]' started.
+Test Case '-[BestieTests.ChatServiceTests testJudgeRequestGoesToJudgePath]' passed (0.004 seconds).
+Test Case '-[BestieTests.ChatServiceTests testRequestHasTokenAndJSONBody]' started.
+Test Case '-[BestieTests.ChatServiceTests testRequestHasTokenAndJSONBody]' passed (0.005 seconds).
+Test Suite 'ChatServiceTests' passed at 2026-12-14 12:02:05.200.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.565 (1.020) seconds
+Test Suite 'ChatSessionTests' started at 2026-12-14 12:02:05.470.
+Test Case '-[BestieTests.ChatSessionTests testBlankMessageIsIgnored]' started.
+Test Case '-[BestieTests.ChatSessionTests testBlankMessageIsIgnored]' passed (0.001 seconds).
+Test Case '-[BestieTests.ChatSessionTests testCoachCommentsAreNotSentToServer]' started.
+Test Case '-[BestieTests.ChatSessionTests testCoachCommentsAreNotSentToServer]' passed (0.001 seconds).
+Test Case '-[BestieTests.ChatSessionTests testEmptyRepliesMeansLeftOnRead]' started.
+Test Case '-[BestieTests.ChatSessionTests testEmptyRepliesMeansLeftOnRead]' passed (0.001 seconds).
+Test Case '-[BestieTests.ChatSessionTests testEndedFlagEndsChat]' started.
+Test Case '-[BestieTests.ChatSessionTests testEndedFlagEndsChat]' passed (0.001 seconds).
+Test Case '-[BestieTests.ChatSessionTests testFailureRemovesMessageAndShowsError]' started.
+Test Case '-[BestieTests.ChatSessionTests testFailureRemovesMessageAndShowsError]' passed (0.077 seconds).
+Test Case '-[BestieTests.ChatSessionTests testMessageLimit]' started.
+Test Case '-[BestieTests.ChatSessionTests testMessageLimit]' passed (0.003 seconds).
+Test Case '-[BestieTests.ChatSessionTests testSendAddsHerMessageCoachAndReplies]' started.
+Test Case '-[BestieTests.ChatSessionTests testSendAddsHerMessageCoachAndReplies]' passed (0.002 seconds).
+Test Case '-[BestieTests.ChatSessionTests testSeriousEndsChatWithoutReplies]' started.
+Test Case '-[BestieTests.ChatSessionTests testSeriousEndsChatWithoutReplies]' passed (0.001 seconds).
+Test Case '-[BestieTests.ChatSessionTests testSummaryLoadsOnce]' started.
+Test Case '-[BestieTests.ChatSessionTests testSummaryLoadsOnce]' passed (0.002 seconds).
+Test Suite 'ChatSessionTests' passed at 2026-12-14 12:02:05.779.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.089 (0.309) seconds
+Test Suite 'ContentTests' started at 2026-12-14 12:02:05.779.
+Test Case '-[BestieTests.ContentTests testAllContentFilesLoadWithoutProblems]' started.
+Test Case '-[BestieTests.ContentTests testAllContentFilesLoadWithoutProblems]' passed (0.002 seconds).
+Test Case '-[BestieTests.ContentTests testDailyPickerIsStableWithinADayAndChangesNextDay]' started.
+Test Case '-[BestieTests.ContentTests testDailyPickerIsStableWithinADayAndChangesNextDay]' passed (0.001 seconds).
+Test Case '-[BestieTests.ContentTests testFavoritesPersist]' started.
+Test Case '-[BestieTests.ContentTests testFavoritesPersist]' passed (0.006 seconds).
+Test Case '-[BestieTests.ContentTests testMissingFieldGivesSwedishMessage]' started.
+Test Case '-[BestieTests.ContentTests testMissingFieldGivesSwedishMessage]' passed (0.307 seconds).
+Test Case '-[BestieTests.ContentTests testSeriousNoteDefaultsToUMO]' started.
+Test Case '-[BestieTests.ContentTests testSeriousNoteDefaultsToUMO]' passed (0.001 seconds).
+Test Case '-[BestieTests.ContentTests testTranslationSearchIgnoresCaseAndDiacritics]' started.
+Test Case '-[BestieTests.ContentTests testTranslationSearchIgnoresCaseAndDiacritics]' passed (0.168 seconds).
+Test Case '-[BestieTests.ContentTests testValidatorFindsDuplicateIDsAndUnknownCategory]' started.
+Test Case '-[BestieTests.ContentTests testValidatorFindsDuplicateIDsAndUnknownCategory]' passed (0.001 seconds).
+Test Suite 'ContentTests' passed at 2026-12-14 12:02:06.270.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.487 (0.491) seconds
+Test Suite 'ContextStoreTests' started at 2026-12-14 12:02:06.343.
+Test Case '-[BestieTests.ContextStoreTests testContextPersistsAndForgetAllClears]' started.
+Test Case '-[BestieTests.ContextStoreTests testContextPersistsAndForgetAllClears]' passed (0.027 seconds).
+Test Case '-[BestieTests.ContextStoreTests testEmptyContextIsNotSent]' started.
+Test Case '-[BestieTests.ContextStoreTests testEmptyContextIsNotSent]' passed (0.003 seconds).
+Test Case '-[BestieTests.ContextStoreTests testHeRepliedUpdatesContext]' started.
+Test Case '-[BestieTests.ContextStoreTests testHeRepliedUpdatesContext]' passed (0.007 seconds).
+Test Case '-[BestieTests.ContextStoreTests testJudgePayloadIncludesContextAndPatternButNoNames]' started.
+Test Case '-[BestieTests.ContextStoreTests testJudgePayloadIncludesContextAndPatternButNoNames]' passed (0.012 seconds).
+Test Case '-[BestieTests.ContextStoreTests testLogIsPrunedAfterRetention]' started.
+Test Case '-[BestieTests.ContextStoreTests testLogIsPrunedAfterRetention]' passed (0.009 seconds).
+Test Case '-[BestieTests.ContextStoreTests testNoPatternWithoutHistory]' started.
+Test Case '-[BestieTests.ContextStoreTests testNoPatternWithoutHistory]' passed (0.006 seconds).
+Test Case '-[BestieTests.ContextStoreTests testNoteIsCapped]' started.
+Test Case '-[BestieTests.ContextStoreTests testNoteIsCapped]' passed (0.006 seconds).
+Test Case '-[BestieTests.ContextStoreTests testPatternCountsRecentDraftsAndTones]' started.
+Test Case '-[BestieTests.ContextStoreTests testPatternCountsRecentDraftsAndTones]' passed (0.007 seconds).
+Test Suite 'ContextStoreTests' passed at 2026-12-14 12:02:06.577.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.077 (0.234) seconds
+Test Suite 'FlagGameTests' started at 2026-12-14 12:02:06.577.
+Test Case '-[BestieTests.FlagGameTests testBundledDeckHasAboutFortyCardsAndBothColors]' started.
+Test Case '-[BestieTests.FlagGameTests testBundledDeckHasAboutFortyCardsAndBothColors]' passed (0.002 seconds).
+Test Case '-[BestieTests.FlagGameTests testRoundHasTenUniqueCards]' started.
+Test Case '-[BestieTests.FlagGameTests testRoundHasTenUniqueCards]' passed (0.003 seconds).
+Test Case '-[BestieTests.FlagGameTests testScoringAndFinish]' started.
+Test Case '-[BestieTests.FlagGameTests testScoringAndFinish]' passed (0.002 seconds).
+Test Case '-[BestieTests.FlagGameTests testSmallDeckUsesAllCards]' started.
+Test Case '-[BestieTests.FlagGameTests testSmallDeckUsesAllCards]' passed (0.001 seconds).
+Test Case '-[BestieTests.FlagGameTests testSummaryCoversAllScores]' started.
+Test Case '-[BestieTests.FlagGameTests testSummaryCoversAllScores]' passed (0.001 seconds).
+Test Suite 'FlagGameTests' passed at 2026-12-14 12:02:06.700.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.008 (0.123) seconds
+Test Suite 'MessageJudgeTests' started at 2026-12-14 12:02:06.700.
+Test Case '-[BestieTests.MessageJudgeTests testAccusingIgnoresCaseDiacriticsAndSpacing]' started.
+Test Case '-[BestieTests.MessageJudgeTests testAccusingIgnoresCaseDiacriticsAndSpacing]' passed (0.003 seconds).
+Test Case '-[BestieTests.MessageJudgeTests testAccusingPhrase]' started.
+Test Case '-[BestieTests.MessageJudgeTests testAccusingPhrase]' passed (0.001 seconds).
+Test Case '-[BestieTests.MessageJudgeTests testAccusingUsesAccusingTexts]' started.
+Test Case '-[BestieTests.MessageJudgeTests testAccusingUsesAccusingTexts]' passed (0.001 seconds).
+Test Case '-[BestieTests.MessageJudgeTests testBundledJudgeTextsHaveAnswersForEveryRule]' started.
+Test Case '-[BestieTests.MessageJudgeTests testBundledJudgeTextsHaveAnswersForEveryRule]' passed (0.002 seconds).
+Test Case '-[BestieTests.MessageJudgeTests testEmptyDraftGivesNoVerdict]' started.
+Test Case '-[BestieTests.MessageJudgeTests testEmptyDraftGivesNoVerdict]' passed (0.000 seconds).
+Test Case '-[BestieTests.MessageJudgeTests testEmptyListFallsBack]' started.
+Test Case '-[BestieTests.MessageJudgeTests testEmptyListFallsBack]' passed (0.151 seconds).
+Test Case '-[BestieTests.MessageJudgeTests testEncouragingOnlyWhenNothingElseMatches]' started.
+Test Case '-[BestieTests.MessageJudgeTests testEncouragingOnlyWhenNothingElseMatches]' passed (0.002 seconds).
+Test Case '-[BestieTests.MessageJudgeTests testEncouragingPicksFromList]' started.
+Test Case '-[BestieTests.MessageJudgeTests testEncouragingPicksFromList]' passed (0.014 seconds).
+Test Case '-[BestieTests.MessageJudgeTests testEncouragingVaries]' started.
+Test Case '-[BestieTests.MessageJudgeTests testEncouragingVaries]' passed (0.003 seconds).
+Test Case '-[BestieTests.MessageJudgeTests testLateNightBoundaries]' started.
+Test Case '-[BestieTests.MessageJudgeTests testLateNightBoundaries]' passed (0.001 seconds).
+Test Case '-[BestieTests.MessageJudgeTests testLengthBoundary]' started.
+Test Case '-[BestieTests.MessageJudgeTests testLengthBoundary]' passed (0.001 seconds).
+Test Case '-[BestieTests.MessageJudgeTests testLengthCountsCharactersNotBytes]' started.
+Test Case '-[BestieTests.MessageJudgeTests testLengthCountsCharactersNotBytes]' passed (0.001 seconds).
+Test Case '-[BestieTests.MessageJudgeTests testLengthIgnoresSurroundingWhitespace]' started.
+Test Case '-[BestieTests.MessageJudgeTests testLengthIgnoresSurroundingWhitespace]' passed (0.841 seconds).
+Test Case '-[BestieTests.MessageJudgeTests testMarksMustBeInARow]' started.
+Test Case '-[BestieTests.MessageJudgeTests testMarksMustBeInARow]' passed (0.001 seconds).
+Test Case '-[BestieTests.MessageJudgeTests testOtherAccusingPhrases]' started.
+Test Case '-[BestieTests.MessageJudgeTests testOtherAccusingPhrases]' passed (0.001 seconds).
+Test Case '-[BestieTests.MessageJudgeTests testPriorityOrder]' started.
+Test Case '-[BestieTests.MessageJudgeTests testPriorityOrder]' passed (0.002 seconds).
+Test Case '-[BestieTests.MessageJudgeTests testThreeMarksIsFineFourIsNot]' started.
+Test Case '-[BestieTests.MessageJudgeTests testThreeMarksIsFineFourIsNot]' passed (0.001 seconds).
+Test Suite 'MessageJudgeTests' passed at 2026-12-14 12:02:08.021.
+	 Executed 17 tests, with 0 failures (0 unexpected) in 1.024 (1.321) seconds
+Test Suite 'BestieTests.xctest' passed at 2026-12-14 12:02:08.120.
+	 Executed 67 tests, with 0 failures (0 unexpected) in 2.281 (4.664) seconds
+Test Suite 'All tests' passed at 2026-12-14 12:02:08.120.
+	 Executed 67 tests, with 0 failures (0 unexpected) in 2.281 (4.666) seconds
+2026-12-14 12:02:09.193 xcodebuild[1383:12840] [MT] IDETestOperationsObserverDebug: 84.987 elapsed -- Testing started completed.
+2026-12-14 12:02:09.193 xcodebuild[1383:12840] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-14 12:02:09.193 xcodebuild[1383:12840] [MT] IDETestOperationsObserverDebug: 84.987 sec, +84.987 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/bestie/bestie/ci-out/Result.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
