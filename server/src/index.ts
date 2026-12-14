@@ -7,7 +7,7 @@
 // - Vilken modell varje funktion använder styrs av variabler i wrangler.toml (se README).
 
 import Anthropic from "@anthropic-ai/sdk";
-import { JUDGE_PROMPT, PERSONAS, SUMMARY_PROMPT, systemPrompt, type Persona } from "./personas";
+import { JUDGE_PROMPT, PERSONAS, SAFETY_PROMPT, SUMMARY_PROMPT, systemPrompt, type Persona } from "./personas";
 
 export interface Env {
   ANTHROPIC_API_KEY: string;
@@ -17,6 +17,7 @@ export interface Env {
   MODEL_TRAINING_SUMMARY?: string;
   MODEL_ASK_BESTIE?: string;
   MODEL_MEMORY_ADVICE?: string;
+  MODEL_SAFETY_CHECK?: string;
 }
 
 // Modell-ID:n kontrollerade mot Anthropics modellöversikt (december 2026).
@@ -26,7 +27,7 @@ const DEFAULT_MODEL = OPUS;
 /** Reserv när en modell utan server-side fallback (Haiku 5.5) vägrar svara. */
 const BACKUP_MODEL = OPUS;
 
-type Fn = "training_chat" | "training_summary" | "ask_bestie" | "memory_advice";
+type Fn = "training_chat" | "training_summary" | "ask_bestie" | "memory_advice" | "safety_check";
 
 function modelFor(fn: Fn, env: Env): string {
   const chosen = {
@@ -34,8 +35,10 @@ function modelFor(fn: Fn, env: Env): string {
     training_summary: env.MODEL_TRAINING_SUMMARY,
     ask_bestie: env.MODEL_ASK_BESTIE,
     memory_advice: env.MODEL_MEMORY_ADVICE,
+    safety_check: env.MODEL_SAFETY_CHECK,
   }[fn];
-  return chosen?.trim() || DEFAULT_MODEL;
+  // Säkerhetskontrollen är en enkel ja/nej-fråga: Haiku räcker om inget annat sagts.
+  return chosen?.trim() || (fn === "safety_check" ? HAIKU : DEFAULT_MODEL);
 }
 const MAX_MESSAGES = 40;
 const MAX_CHARS = 1000;
@@ -135,7 +138,7 @@ export default {
         console.error("Anthropic API-fel", error.status);
         return json({ fel: "Något gick fel. Testa igen." }, 502);
       }
-      console.error("Okänt fel");
+      console.error("Okänt fel", error instanceof Error ? error.name : typeof error);
       return json({ fel: "Något gick fel. Testa igen." }, 500);
     }
   },
@@ -297,14 +300,26 @@ async function chatTurn(client: Anthropic, env: Env, persona: Persona, lines: Ch
   } catch {
     return fallbackTurn();
   }
-  const turn = await ask<Turn>(client, {
-    fn: "training_chat",
-    env,
-    system: systemPrompt(persona),
-    messages,
-    schema: TURN_SCHEMA,
-    cache: "conversation",
-  });
+  const lastText = messages[messages.length - 1].content as string;
+  const [turn, flagged] = await Promise.all([
+    ask<Turn>(client, {
+      fn: "training_chat",
+      env,
+      system: systemPrompt(persona),
+      messages,
+      schema: TURN_SCHEMA,
+      cache: "conversation",
+    }),
+    safetyCheck(client, env, lastText),
+  ]);
+  if (flagged && !turn?.allvar) {
+    return {
+      svar: [],
+      coach: { betyg: "gul", kommentar: SAFETY_COMMENT },
+      allvar: true,
+      slut: false,
+    };
+  }
   if (!turn) return fallbackTurn();
   return {
     svar: turn.svar.slice(0, 3).map((s) => s.slice(0, 500)),
@@ -438,14 +453,20 @@ function judgeMessage(request: JudgeRequest): string {
 
 async function judge(client: Anthropic, env: Env, request: JudgeRequest): Promise<Judgement> {
   // Med läge eller mönster är det "bästisens minne"; annars en vanlig fråga.
-  const result = await ask<Judgement>(client, {
-    fn: request.lage || request.monster ? "memory_advice" : "ask_bestie",
-    env,
-    system: JUDGE_PROMPT,
-    messages: [{ role: "user", content: judgeMessage(request) }],
-    schema: JUDGE_SCHEMA,
-    cache: "system",
-  });
+  const [result, flagged] = await Promise.all([
+    ask<Judgement>(client, {
+      fn: request.lage || request.monster ? "memory_advice" : "ask_bestie",
+      env,
+      system: JUDGE_PROMPT,
+      messages: [{ role: "user", content: judgeMessage(request) }],
+      schema: JUDGE_SCHEMA,
+      cache: "system",
+    }),
+    safetyCheck(client, env, request.utkast),
+  ]);
+  if (flagged && !result?.allvar) {
+    return { ton: "skicka_inte", dom: SAFETY_COMMENT, forslag: null, allvar: true };
+  }
   if (!result) {
     return {
       ton: "justera",
@@ -460,6 +481,35 @@ async function judge(client: Anthropic, env: Env, request: JudgeRequest): Promis
     forslag: result.forslag ? result.forslag.slice(0, 600) : null,
     allvar: result.allvar,
   };
+}
+
+// MARK: - Separat säkerhetskontroll
+
+const SAFETY_SCHEMA = {
+  type: "object",
+  properties: { allvar: { type: "boolean" } },
+  required: ["allvar"],
+  additionalProperties: false,
+} as const;
+
+const SAFETY_COMMENT =
+  "Det du skriver låter tungt, och du förtjänar att må bra och vara trygg. Prata gärna med någon du litar på, eller med någon av dem som finns här nedanför.";
+
+/** true om säkerhetskontrollen tycker att texten tyder på något allvarligt. Fel räknas som false: huvudsvaret har egna säkerhetsregler. */
+async function safetyCheck(client: Anthropic, env: Env, text: string): Promise<boolean> {
+  try {
+    const result = await ask<{ allvar: boolean }>(client, {
+      fn: "safety_check",
+      env,
+      system: SAFETY_PROMPT,
+      messages: [{ role: "user", content: text }],
+      schema: SAFETY_SCHEMA,
+      cache: "none", // Prompten är under 512 tokens, så den kan ändå inte cachas.
+    });
+    return result?.allvar === true;
+  } catch {
+    return false;
+  }
 }
 
 function json(data: unknown, status = 200): Response {

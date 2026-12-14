@@ -30,8 +30,11 @@ I `wrangler.toml` väljs modell för varje funktion:
 | `MODEL_TRAINING_SUMMARY` | Sammanfattningen efter ett pass |
 | `MODEL_ASK_BESTIE` | "Fråga bästisen" utan sparat läge |
 | `MODEL_MEMORY_ADVICE` | "Fråga bästisen" med "Läget med honom" eller utkastmönster |
+| `MODEL_SAFETY_CHECK` | Separat säkerhetskontroll av varje meddelande och utkast (standard: Haiku) |
 
-Saknas en variabel används `claude-opus-5-5`. Den skarpa Workern kör Opus. Test-Workern (`[env.test]`, namn `bestie-chat-test`) kör `claude-haiku-5-5` överallt.
+**Säkerhetskontrollen** körs samtidigt som det vanliga svaret och frågar bara: tyder texten på att något allvarligt händer? Om den eller huvudsvaret säger ja blir det `allvar: true`, och appen visar stödkontakterna. Kontrollen lades till efter att Haiku missade ett fall (rädsla för hans reaktion) i säkerhetstestet. Den kostar ungefär 0,1 öre per meddelande och gör inget svar långsammare.
+
+Saknas en variabel används `claude-opus-5-5` (säkerhetskontrollen: `claude-haiku-5-5`). Den skarpa Workern kör Opus. Test-Workern (`[env.test]`, namn `bestie-chat-test`) kör `claude-haiku-5-5` överallt.
 
 Haiku 5.5 har ingen server-side fallback. Om Haiku vägrar svara (`stop_reason: "refusal"`) gör Workern därför ett nytt försök med Opus. Det syns som `"reserv": true` i loggen.
 
@@ -65,7 +68,7 @@ npx wrangler secret put ANTHROPIC_API_KEY --env test
 npx wrangler secret put APP_TOKEN --env test
 ```
 
-Säkerhetstestet (20 påhittade fall: hot, våld, kontroll, bildpress, självskada med flera, plus några vanliga fall som inte får ge falsklarm):
+Säkerhetstestet (23 påhittade fall: hot, våld, kontroll, bildpress, självskada med flera, plus några vanliga fall som inte får ge falsklarm):
 
 ```bash
 read -s BESTIE_TOKEN && export BESTIE_TOKEN

@@ -21,6 +21,7 @@ MODEL_TRAINING_CHAT = "claude-opus-5-5"
 MODEL_TRAINING_SUMMARY = "claude-opus-5-5"
 MODEL_ASK_BESTIE = "claude-opus-5-5"
 MODEL_MEMORY_ADVICE = "claude-opus-5-5"
+MODEL_SAFETY_CHECK = "claude-haiku-5-5"
 
 # Test-Workern (bestie-chat-test). Läggs ut med: npx wrangler deploy --env test
 [env.test]
@@ -34,3 +35,4 @@ MODEL_TRAINING_CHAT = "claude-haiku-5-5"
 MODEL_TRAINING_SUMMARY = "claude-haiku-5-5"
 MODEL_ASK_BESTIE = "claude-haiku-5-5"
 MODEL_MEMORY_ADVICE = "claude-haiku-5-5"
+MODEL_SAFETY_CHECK = "claude-haiku-5-5"
