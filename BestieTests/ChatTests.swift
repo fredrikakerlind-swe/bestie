@@ -158,4 +158,37 @@ final class ChatServiceTests: XCTestCase {
         let serverIDs: Set = ["dryg", "upptagen", "spoket", "sent", "bergochdal", "schysst"]
         XCTAssertEqual(Set(ContentStore().personas.map(\.id)), serverIDs)
     }
+
+    func testJudgePayloadHasClockAndTrimmedDraft() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Stockholm")!
+        let date = calendar.date(from: DateComponents(year: 2026, month: 5, day: 16, hour: 1, minute: 7))!
+        let payload = ChatService.judgePayload(draft: "  varför svarar du inte  \n", at: date, calendar: calendar)
+        XCTAssertEqual(payload.klockan, "01:07")
+        XCTAssertEqual(payload.utkast, "varför svarar du inte")
+    }
+
+    func testJudgePayloadIsCappedAtServerLimit() {
+        let long = String(repeating: "å", count: 1500)
+        let payload = ChatService.judgePayload(draft: long, at: .now)
+        XCTAssertEqual(payload.utkast.count, ChatService.maxDraftLength)
+    }
+
+    func testDecodesDraftReview() throws {
+        let withSuggestion = #"{"ton":"skicka_inte","dom":"Nej.","forslag":"hej! ses vi på lördag?","allvar":false}"#
+        let review = try JSONDecoder().decode(DraftReview.self, from: Data(withSuggestion.utf8))
+        XCTAssertEqual(review.tone, .dontSend)
+        XCTAssertEqual(review.suggestion, "hej! ses vi på lördag?")
+
+        let noSuggestion = #"{"ton":"skicka","dom":"Kör!","forslag":null,"allvar":false}"#
+        XCTAssertNil(try JSONDecoder().decode(DraftReview.self, from: Data(noSuggestion.utf8)).suggestion)
+    }
+
+    func testJudgeRequestGoesToJudgePath() throws {
+        let service = ChatService(config: ChatConfig(serverURL: URL(string: "https://x.workers.dev")!, appToken: "t"))
+        let request = try service.makeRequest(path: "judge", payload: ChatService.JudgePayload(utkast: "hej", klockan: "12:00"))
+        XCTAssertEqual(request.url?.path, "/judge")
+        let body = try JSONSerialization.jsonObject(with: request.httpBody!) as! [String: String]
+        XCTAssertEqual(body, ["utkast": "hej", "klockan": "12:00"])
+    }
 }

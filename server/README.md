@@ -4,6 +4,7 @@ Liten mellanserver för "Träna chatt". Den håller Anthropic-nyckeln, sparar oc
 
 - `POST /chat`: `{ "persona": "dryg", "messages": [{ "role": "user", "text": "hej" }] }` ger killens svar och bästisens kommentar.
 - `POST /summary`: samma indata, ger en sammanfattning av passet.
+- `POST /judge`: `{ "utkast": "...", "klockan": "23:47" }` ger bästisens bedömning av ett sms-utkast.
 - Kill-typernas beteende finns i `src/personas.ts`.
 
 ## Installation (på en Mac, i mappen `server`)

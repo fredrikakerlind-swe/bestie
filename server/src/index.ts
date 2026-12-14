@@ -5,7 +5,7 @@
 // - Bara appar med rätt APP_TOKEN släpps in.
 
 import Anthropic from "@anthropic-ai/sdk";
-import { PERSONAS, SUMMARY_PROMPT, systemPrompt, type Persona } from "./personas";
+import { JUDGE_PROMPT, PERSONAS, SUMMARY_PROMPT, systemPrompt, type Persona } from "./personas";
 
 export interface Env {
   ANTHROPIC_API_KEY: string;
@@ -69,29 +69,35 @@ export default {
     if (request.method === "GET" && url.pathname === "/") {
       return json({ ok: true });
     }
-    if (request.method !== "POST" || (url.pathname !== "/chat" && url.pathname !== "/summary")) {
+    if (request.method !== "POST" || !["/chat", "/summary", "/judge"].includes(url.pathname)) {
       return json({ fel: "Finns inte." }, 404);
     }
     if (!env.APP_TOKEN || request.headers.get("x-app-token") !== env.APP_TOKEN) {
       return json({ fel: "Ej behörig." }, 401);
     }
 
-    let body: ChatRequest;
+    let body: unknown;
     try {
-      body = (await request.json()) as ChatRequest;
+      body = await request.json();
     } catch {
-      return json({ fel: "Ogiltig förfrågan." }, 400);
-    }
-
-    const persona = PERSONAS[body?.persona];
-    const lines = validate(body?.messages);
-    if (!persona || !lines) {
       return json({ fel: "Ogiltig förfrågan." }, 400);
     }
 
     const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
 
     try {
+      if (url.pathname === "/judge") {
+        const judgeRequest = validateJudge(body);
+        if (!judgeRequest) return json({ fel: "Ogiltig förfrågan." }, 400);
+        return json(await judge(client, judgeRequest));
+      }
+
+      const chatRequest = body as ChatRequest;
+      const persona = PERSONAS[chatRequest?.persona];
+      const lines = validate(chatRequest?.messages);
+      if (!persona || !lines) {
+        return json({ fel: "Ogiltig förfrågan." }, 400);
+      }
       if (url.pathname === "/chat") {
         return json(await chatTurn(client, persona, lines));
       }
@@ -233,6 +239,64 @@ async function summary(client: Anthropic, persona: Persona, lines: ChatLine[]): 
     return { poang: 5, bra: ["Du tränade. Det är redan mer än de flesta gör."], trana: [], dom: "Snyggt jobbat, bästis." };
   }
   return { ...result, poang: Math.max(0, Math.min(10, Math.round(result.poang))) };
+}
+
+// MARK: - "Ska jag skicka det?"
+
+const JUDGE_SCHEMA = {
+  type: "object",
+  properties: {
+    ton: { type: "string", enum: ["skicka", "justera", "skicka_inte"] },
+    dom: { type: "string" },
+    forslag: { anyOf: [{ type: "string" }, { type: "null" }] },
+    allvar: { type: "boolean" },
+  },
+  required: ["ton", "dom", "forslag", "allvar"],
+  additionalProperties: false,
+} as const;
+
+interface JudgeRequest {
+  utkast: string;
+  klockan: string;
+}
+
+interface Judgement {
+  ton: "skicka" | "justera" | "skicka_inte";
+  dom: string;
+  forslag: string | null;
+  allvar: boolean;
+}
+
+function validateJudge(body: unknown): JudgeRequest | null {
+  const b = body as { utkast?: unknown; klockan?: unknown } | null;
+  if (!b || typeof b.utkast !== "string") return null;
+  const utkast = b.utkast.trim();
+  if (!utkast || utkast.length > MAX_CHARS) return null;
+  const klockan = typeof b.klockan === "string" && /^\d{2}:\d{2}$/.test(b.klockan) ? b.klockan : "okänd";
+  return { utkast, klockan };
+}
+
+async function judge(client: Anthropic, request: JudgeRequest): Promise<Judgement> {
+  const result = await ask<Judgement>(
+    client,
+    JUDGE_PROMPT,
+    [{ role: "user", content: `Klockan: ${request.klockan}\n\nUtkast:\n${request.utkast}` }],
+    JUDGE_SCHEMA,
+  );
+  if (!result) {
+    return {
+      ton: "justera",
+      dom: "Bästisen fick hjärnsläpp. Läs det högt för dig själv: låter det som du? Då kör du.",
+      forslag: null,
+      allvar: false,
+    };
+  }
+  return {
+    ton: result.ton,
+    dom: result.dom.slice(0, 400),
+    forslag: result.forslag ? result.forslag.slice(0, 600) : null,
+    allvar: result.allvar,
+  };
 }
 
 function json(data: unknown, status = 200): Response {

@@ -95,3 +95,24 @@ struct ChatMessage: Identifiable, Hashable {
         }
     }
 }
+
+/// Bästisens AI-bedömning av ett sms-utkast i "Ska jag skicka det?".
+struct DraftReview: Codable, Hashable {
+    enum Tone: String, Codable {
+        case send = "skicka"
+        case adjust = "justera"
+        case dontSend = "skicka_inte"
+    }
+
+    let tone: Tone
+    let verdict: String
+    let suggestion: String?
+    let serious: Bool
+
+    enum CodingKeys: String, CodingKey {
+        case tone = "ton"
+        case verdict = "dom"
+        case suggestion = "forslag"
+        case serious = "allvar"
+    }
+}

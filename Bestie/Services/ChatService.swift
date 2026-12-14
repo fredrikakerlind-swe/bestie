@@ -12,6 +12,13 @@ struct ChatService {
         let messages: [Line]
     }
 
+    struct JudgePayload: Codable {
+        let utkast: String
+        let klockan: String
+    }
+
+    static let maxDraftLength = 1000
+
     enum ChatError: LocalizedError, Equatable {
         case notConfigured
         case server(String)
@@ -41,7 +48,19 @@ struct ChatService {
         try await post(path: "summary", payload: Payload(persona: persona.id, messages: lines))
     }
 
-    func makeRequest(path: String, payload: Payload) throws -> URLRequest {
+    /// Skickar ett utkast för bedömning. Utkastet skickas en gång och sparas ingenstans.
+    func review(draft: String, at date: Date = .now) async throws -> DraftReview {
+        try await post(path: "judge", payload: Self.judgePayload(draft: draft, at: date))
+    }
+
+    static func judgePayload(draft: String, at date: Date, calendar: Calendar = .current) -> JudgePayload {
+        let parts = calendar.dateComponents([.hour, .minute], from: date)
+        let clock = String(format: "%02d:%02d", parts.hour ?? 0, parts.minute ?? 0)
+        let text = String(draft.trimmingCharacters(in: .whitespacesAndNewlines).prefix(maxDraftLength))
+        return JudgePayload(utkast: text, klockan: clock)
+    }
+
+    func makeRequest<P: Encodable>(path: String, payload: P) throws -> URLRequest {
         var request = URLRequest(url: config.serverURL.appendingPathComponent(path))
         request.httpMethod = "POST"
         request.timeoutInterval = 60
@@ -51,7 +70,7 @@ struct ChatService {
         return request
     }
 
-    private func post<T: Decodable>(path: String, payload: Payload) async throws -> T {
+    private func post<T: Decodable, P: Encodable>(path: String, payload: P) async throws -> T {
         let request = try makeRequest(path: path, payload: payload)
         let data: Data
         let response: URLResponse

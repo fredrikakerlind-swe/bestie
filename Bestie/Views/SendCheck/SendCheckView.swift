@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Fliken "Ska jag skicka det?". Utkastet finns bara i minnet, sparas aldrig och töms när man lämnar fliken.
 struct SendCheckView: View {
@@ -6,7 +7,14 @@ struct SendCheckView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var draft = ""
     @State private var verdict: MessageJudge.Verdict?
+    @State private var review: DraftReview?
+    @State private var isReviewing = false
+    @State private var reviewError: String?
+    @State private var showJudgeConsent = false
+    @AppStorage("judgeConsent") private var hasJudgeConsent = false
     @FocusState private var editorFocused: Bool
+
+    private let config = ChatConfig.load()
 
     private var judge: MessageJudge { MessageJudge(texts: content.judgeTexts) }
 
@@ -34,16 +42,28 @@ struct SendCheckView: View {
                     if let verdict {
                         VerdictCard(verdict: verdict)
                             .transition(.scale(scale: 0.9).combined(with: .opacity))
+
+                        if config != nil {
+                            aiSection
+                        }
                     }
 
-                    Label("Texten sparas aldrig och lämnar aldrig din telefon.", systemImage: "lock.fill")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity)
-                        .padding(.top, 8)
+                    VStack(spacing: 6) {
+                        Label("Texten sparas aldrig. Snabbdomen ovan görs helt på telefonen.", systemImage: "lock.fill")
+                        if config != nil {
+                            Text("\"Fråga bästisen på riktigt\" skickar utkastet en gång till en AI (Claude). Det sparas ingenstans.")
+                        }
+                    }
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 8)
                 }
                 .padding()
                 .animation(.spring(duration: 0.35), value: verdict)
+                .animation(.spring(duration: 0.35), value: review)
+                .animation(.spring(duration: 0.35), value: isReviewing)
             }
             .scrollDismissesKeyboard(.interactively)
             .background(Theme.background)
@@ -63,7 +83,84 @@ struct SendCheckView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { clear() }
         }
-        .onChange(of: draft) { _, _ in verdict = nil }
+        .onChange(of: draft) { _, _ in
+            verdict = nil
+            review = nil
+            reviewError = nil
+        }
+        .sheet(isPresented: $showJudgeConsent) {
+            JudgeConsentView {
+                hasJudgeConsent = true
+                showJudgeConsent = false
+                askBestie()
+            }
+            .presentationDetents([.medium, .large])
+        }
+    }
+
+    @ViewBuilder
+    private var aiSection: some View {
+        if let review {
+            if review.serious {
+                SeriousBox(text: "\(review.verdict)\n\nÄr du i fara: ring 112. Kvinnofridslinjen 020-50 50 50 och Mind Självmordslinjen 90101 är öppna dygnet runt.")
+            } else {
+                ReviewCard(review: review) { suggestion in
+                    draft = suggestion
+                }
+                .transition(.scale(scale: 0.9).combined(with: .opacity))
+            }
+        } else if isReviewing {
+            HStack(spacing: 10) {
+                ProgressView()
+                Text("Bästisen läser…")
+                    .foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 8)
+        } else {
+            VStack(spacing: 6) {
+                Button {
+                    if hasJudgeConsent {
+                        askBestie()
+                    } else {
+                        showJudgeConsent = true
+                    }
+                } label: {
+                    Label("Fråga bästisen på riktigt", systemImage: "sparkles")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 4)
+                }
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.capsule)
+                .controlSize(.large)
+
+                if let reviewError {
+                    Text(reviewError)
+                        .font(.footnote)
+                        .foregroundStyle(Theme.redFlag)
+                        .multilineTextAlignment(.center)
+                }
+            }
+        }
+    }
+
+    private func askBestie() {
+        guard let config, !draft.isBlank, !isReviewing else { return }
+        let text = draft
+        editorFocused = false
+        reviewError = nil
+        isReviewing = true
+        Task {
+            defer { isReviewing = false }
+            do {
+                let result = try await ChatService(config: config).review(draft: text)
+                // Har hon hunnit ändra texten under tiden gäller svaret inte längre.
+                if draft == text { review = result }
+            } catch {
+                if draft == text { reviewError = error.localizedDescription }
+            }
+        }
     }
 
     private var editor: some View {
@@ -106,6 +203,107 @@ struct SendCheckView: View {
     private func clear() {
         draft = ""
         verdict = nil
+        review = nil
+        reviewError = nil
+    }
+}
+
+/// Bästisens AI-svar, med förslag på bättre formulering.
+struct ReviewCard: View {
+    let review: DraftReview
+    let useSuggestion: (String) -> Void
+    @State private var copied = false
+
+    private var heading: (String, Color, Color) {
+        switch review.tone {
+        case .send: ("💚 Skicka!", Theme.greenFlag, Theme.mint)
+        case .adjust: ("✏️ Justera lite", Theme.accent, Theme.lavender)
+        case .dontSend: ("✋ Skicka inte", Theme.redFlag, Theme.peach)
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text("BÄSTISEN PÅ RIKTIGT")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Image(systemName: "sparkles")
+                    .foregroundStyle(Theme.accent)
+            }
+            Text(heading.0)
+                .font(.title3.weight(.heavy))
+                .foregroundStyle(heading.1)
+            Text(review.verdict)
+                .font(.body)
+                .fixedSize(horizontal: false, vertical: true)
+
+            if let suggestion = review.suggestion, !suggestion.isBlank {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Testa hellre:")
+                        .font(.subheadline.weight(.semibold))
+                    Text(suggestion)
+                        .padding(12)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Theme.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .textSelection(.enabled)
+                    HStack {
+                        Button(copied ? "Kopierat!" : "Kopiera", systemImage: copied ? "checkmark" : "doc.on.doc") {
+                            UIPasteboard.general.string = suggestion
+                            copied = true
+                        }
+                        Spacer()
+                        Button("Använd förslaget", systemImage: "arrow.uturn.up") {
+                            useSuggestion(suggestion)
+                        }
+                    }
+                    .font(.footnote.weight(.semibold))
+                    .sensoryFeedback(.success, trigger: copied)
+                }
+            }
+        }
+        .card(heading.2)
+    }
+}
+
+/// Visas första gången man frågar bästisen på riktigt.
+struct JudgeConsentView: View {
+    let accept: () -> Void
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Text("Fråga bästisen på riktigt")
+                    .font(.title.bold())
+                Label {
+                    Text("Ditt utkast skickas en gång till en AI (Claude från Anthropic) som läser det och svarar som din bästis.")
+                } icon: {
+                    Image(systemName: "network")
+                }
+                Label {
+                    Text("Varken appen eller servern sparar utkastet.")
+                } icon: {
+                    Image(systemName: "lock")
+                }
+                Label {
+                    Text("Tips: byt ut hans namn och andra personliga detaljer innan du frågar. \"Hej X\" funkar lika bra.")
+                } icon: {
+                    Image(systemName: "person.crop.circle.badge.xmark")
+                }
+                Button(action: accept) {
+                    Text("Okej, fråga henne!")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 6)
+                }
+                .buttonStyle(.borderedProminent)
+                .buttonBorderShape(.capsule)
+                .controlSize(.large)
+                .padding(.top, 8)
+            }
+            .padding(24)
+        }
     }
 }
 
